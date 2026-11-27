@@ -1,0 +1,9 @@
+{
+  "manifest_sources": 55,
+  "sha256_errors": [],
+  "git_blobs_checked": 33,
+  "git_blob_errors": [],
+  "robolab_default_rows": 120,
+  "model_weights_downloaded": false,
+  "model_or_simulator_executed": false
+}

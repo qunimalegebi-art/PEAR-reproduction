@@ -1,104 +1,50 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/pear_logo_dark.png">
-    <img alt="PEAR" src="docs/assets/pear_logo_light.png" width="360">
-  </picture>
-</p>
+# PEAR 复现包
 
-<h3 align="center">
-a Post-training Engine for Agentic Robotics
-</h3>
+本仓库收录《Training Reasoning Models in Simulation to Natively Use Real Robots》的官方实现、论文 v2、中文复现审查和三个模型的版本锁。官方源码固定在 `31fd1cf2052c6fc989579ee77c8046d47fc0a5eb`，完整目录在 [upstream](upstream/)。本包完成了源码和资料校验。论文中的成功率为作者报告值，GPU 安装、权重加载和任务评价仍待实际运行。
 
-<p align="center">
-| <a href="https://mit-han-lab.github.io/pear-blog/"><b>Blog</b></a> | <a href="https://arxiv.org/abs/2611.18562"><b>Paper</b></a> | <a href="https://huggingface.co/collections/mit-han-lab/pear"><b>Model</b></a> | <a href="docs/README.md"><b>Documentation</b></a> |
-</p>
+| 从这里开始 | 内容 |
+|---|---|
+| [中文论文笔记](repro/文献/PEAR.md) | 模型、动作协议和实验结果 |
+| [复现审查](repro/复现审查_PEAR与历史问题_20261126.md) | 训练脚本和论文的差异、历史复现问题、评价口径 |
+| [来源索引](repro/来源/PEAR_复现审查_20261126/来源索引.md) | 论文 PDF、历史版本对照、作者回复和模型元数据 |
+| [官方安装指南](upstream/docs/getting_started/installation.md) | Linux、CUDA 13、GPU、共享磁盘及系统依赖 |
+| [三阶段训练](upstream/examples/models/qwen3_8_27b_pear/train/README.md) · [评价](upstream/examples/eval/README.md) · [部署](upstream/examples/models/qwen3_8_27b_pear/deploy/README.md) | 对应源码和命令 |
 
----
+### 拉取后先校验
 
-## About
-
-PEAR is a post-training engine for agentic robotics: it trains reasoning models to natively use robots, with
-reinforcement learning in simulation.
-
-PEAR is the training infrastructure behind
-[Training Reasoning Models in Simulation to Natively Use Real Robots](https://mit-han-lab.github.io/pear-blog/), where
-an open 27B reasoning model learns to use real robots entirely in simulation, with zero demonstrations.
-
-PEAR trains with:
-
-- Fully asynchronous RL on [verl](https://github.com/volcengine/verl)
-- GRPO, dynamic sampling, and score centering
-- FSDP and sequence parallelism for long-context training
-- Memory-efficient training with gradient checkpointing and activation offloading
-- Prefix caching across rounds, with [LMCache](https://github.com/LMCache/LMCache) offloading the KV cache to CPU
-  memory
-- Rollouts with MTP speculative decoding
-- Optimized kernels for H100, H200 and GB300
-- Simulators on the same Ray cluster: MuJoCo on CPUs, Isaac Sim on GPUs
-
-PEAR evaluates with:
-
-- Robotic benchmarks: LIBERO, LIBERO-Plus, LIBERO-Pro, RoboDojo and RoboLab-120
-- General benchmarks: nine reasoning, coding and vision benchmarks through [EvalScope](https://github.com/modelscope/evalscope)
-
-PEAR deploys with:
-
-- A [model server](examples/models/qwen3_8_27b_pear/deploy/README.md): vLLM server on one RTX 5090 or GB300, with decode megakernels
-- A [robot station](examples/models/qwen3_8_27b_pear/deploy/README.md#drive-a-robot): the agent loop that drives a YAM or an SO-101 robot
-
-## News
-
-- [2026/11] PEAR now trains with [MTP speculative decoding](examples/models/qwen3_8_27b_pear/train/README.md#variables) by default, which makes **end-to-end training ~40% faster**.
-- [2026/11] We released a [DFlash2 checkpoint](https://huggingface.co/mit-han-lab/Qwen3.8-27B-PEAR-DFlash2) for Qwen3.8-27B-PEAR. With it, the NVFP4 model decodes at **921 tokens/s** on one GB300 and **262 tokens/s** on one RTX 5090.
-- [2026/11] The robot station can now serve the model through [Claude Code](examples/models/qwen3_8_27b_pear/deploy/README.md#serve-through-claude-code), which compacts a task's conversation whenever the context fills, supporting tasks of unlimited length!
-
-## Getting Started
-
-Install PEAR and everything a LIBERO run needs, on a GPU node:
+在仓库根目录运行以下命令。只需 Python 3.8+，可在离线机器运行。
 
 ```bash
-git clone https://github.com/mit-han-lab/pear.git && cd pear
-export WORK_DIR=<a directory every node sees>   # the model, the environments and the runs go here
-bash scripts/install.sh libero_run              # installs the model, LIBERO and the training environment
+python repro/verify.py
 ```
 
-Then start a Ray cluster and launch your first run:
+### 下载需要的权重
 
-- [Installation](docs/getting_started/installation.md)
-- [Quick Start](docs/getting_started/quickstart.md)
-- [Recipes](examples/README.md)
+模型的三个版本分别为基础模型 `base`、论文 Table 2 使用的 `libero`、加入 RoboDojo 训练的 `final`。每份 BF16 权重约 56 GB，Git 只传输源码和审查资料。在满足官方要求的 Linux 机器上，从本仓库根目录开始。请给 `WORK_DIR` 填写本次专用的新目录，官方脚本遇到模型记录与已有文件不一致时会重新下载。
 
-## Supported Models
+```bash
+cd upstream
+export WORK_DIR=/path/to/new/shared/pear_work
+MODEL_FILE="$PWD/../repro/models/libero.sh" bash scripts/download_model.sh
+python ../repro/verify.py --weights libero "$WORK_DIR/models/Qwen3.8-27B-PEAR-LIBERO_only"
+```
 
-| Model | Recipes |
-| --- | --- |
-| [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) | [train](examples/models/qwen3_8_27b_pear/train), [deploy](examples/models/qwen3_8_27b_pear/deploy) |
+若下载其他版本，把 `libero.sh` 改成 `base.sh` 或 `final.sh`。校验命令的两个参数分别是对应的模型别名和实际下载目录。校验会读取全部权重分片并比对固定 SHA-256。
 
-## Supported Environments
+### LIBERO 发布权重复评
 
-| Environment | Robot | Simulator | Used for |
-| --- | --- | --- | --- |
-| [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO) | Franka | MuJoCo | training, evaluation |
-| [LIBERO-Plus](https://github.com/sylvestf/LIBERO-plus) | Franka | MuJoCo | evaluation |
-| [LIBERO-Pro](https://github.com/Zxy-MLlab/LIBERO-PRO) | Franka | MuJoCo | evaluation |
-| [RoboDojo](https://arxiv.org/abs/2607.04434) | dual-arm ARX | Isaac Sim | training, evaluation |
-| [RoboLab-120](https://github.com/NVlabs/RoboLab) | Franka with a Robotiq gripper | Isaac Sim | evaluation |
+在 `upstream/` 下按官方安装指南运行 `bash scripts/install.sh libero_run`。安装会下载基础模型、执行 GPU 测试和一次仿真动作。官方集群配方支持 H100、H200 和 GB300。请先确认各节点能读到同一代码与工作目录，并核对每卡显存、主机内存和节点数。
 
-## Supported Embodiments for Deployment
+先在头节点前台运行 `bash scripts/start_ray_node.sh rollout`。其他节点分别运行 `bash scripts/start_ray_node.sh rollout <头节点IP>:6379`。随后在头节点另开终端，从 `upstream/` 执行下列命令。节点数量取实际加入的 rollout 节点数，H200 使用 h100 配方。评价沿用官方完整模型配方；上节的两行模型身份文件仅供下载脚本读取。
 
-| Robot | Arms | Used for |
-| --- | --- | --- |
-| [YAM](https://github.com/i2rt-robotics/i2rt) | two, with grippers | deployment |
-| [SO-101](https://github.com/TheRobotStudio/SO-ARM100) | one, with a gripper | deployment |
+```bash
+export WORK_DIR=/path/to/new/shared/pear_work
+export GPU=h100
+export RAY_ADDRESS="实际头节点IP:6379"
+export ROLLOUT_NNODES="实际节点数"
+export MODEL="$WORK_DIR/models/Qwen3.8-27B-PEAR-LIBERO_only"
+export RUN="$WORK_DIR/runs/libero_only_eval_01"
+EVAL_STEP=225 N=1 MAX_PROMPT=4096 MAX_RESPONSE=256000 bash examples/eval/eval_libero.sh
+```
 
-## Supported Hardware
-
-| Platform | Hardware |
-| --- | --- |
-| NVIDIA Blackwell | GB300, RTX 5090 (the model server) |
-| NVIDIA Hopper | H100, H200 |
-
-## Acknowledgment
-
-PEAR is built upon [verl](https://github.com/volcengine/verl) and [LMCache](https://github.com/LMCache/LMCache), and
-uses [vLLM](https://github.com/vllm-project/vllm), and [Ray](https://github.com/ray-project/ray).
+这条评价命令默认运行 4 个套件、40 个任务、每个任务 50 个初态，共 2,000 回合。小规模技术检查可通过 `EPISODES` 指向自选的固定子集。结果与逐回合记录位于 `$RUN/val_dumps/`。三阶段 RL 重训的论文步数、上下文预算和第三阶段数据混合问题见中文复现审查。

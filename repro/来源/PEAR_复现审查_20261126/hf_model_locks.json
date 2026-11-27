@@ -1,0 +1,114 @@
+{
+  "checked_at": "2026-11-26T23:18:45.780006+08:00",
+  "downloaded_weights": false,
+  "models": [
+    {
+      "key": "base",
+      "model": "Qwen/Qwen3.8-27B",
+      "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+      "private": false,
+      "gated": false,
+      "files": [
+        {
+          "file": "hf_base_config.json.txt",
+          "url": "https://huggingface.co/Qwen/Qwen3.8-27B/resolve/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0/config.json",
+          "bytes": 4312,
+          "sha256": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab"
+        },
+        {
+          "file": "hf_base_generation_config.json.txt",
+          "url": "https://huggingface.co/Qwen/Qwen3.8-27B/resolve/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0/generation_config.json",
+          "bytes": 202,
+          "sha256": "e70c136c1b78ddc1fb0905bac8e733a4dc448d4f852a5dd75143fffc70be550e"
+        },
+        {
+          "file": "hf_base_model.safetensors.index.json.txt",
+          "url": "https://huggingface.co/Qwen/Qwen3.8-27B/resolve/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0/model.safetensors.index.json",
+          "bytes": 112216,
+          "sha256": "77042094076611b69791a610065f28b7013b8c621795fa86ddccc8bac7d1b9df"
+        },
+        {
+          "file": "hf_base_chat_template.jinja.txt",
+          "url": "https://huggingface.co/Qwen/Qwen3.8-27B/resolve/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0/chat_template.jinja",
+          "bytes": 8952,
+          "sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041"
+        }
+      ],
+      "weight_files": 18,
+      "weight_bytes": 55563006776,
+      "api_url": "https://huggingface.co/api/models/Qwen/Qwen3.8-27B/revision/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0?blobs=true"
+    },
+    {
+      "key": "libero",
+      "model": "mit-han-lab/Qwen3.8-27B-PEAR-LIBERO_only",
+      "revision": "63e96d966ad0af83f4eb63b79b94cadb06289bea",
+      "private": false,
+      "gated": false,
+      "files": [
+        {
+          "file": "hf_libero_config.json.txt",
+          "url": "https://huggingface.co/mit-han-lab/Qwen3.8-27B-PEAR-LIBERO_only/resolve/63e96d966ad0af83f4eb63b79b94cadb06289bea/config.json",
+          "bytes": 3764,
+          "sha256": "1800260965c8239502dd9cc52258f92c362d204a39897d8ecf6a1c109c273f8f"
+        },
+        {
+          "file": "hf_libero_generation_config.json.txt",
+          "url": "https://huggingface.co/mit-han-lab/Qwen3.8-27B-PEAR-LIBERO_only/resolve/63e96d966ad0af83f4eb63b79b94cadb06289bea/generation_config.json",
+          "bytes": 214,
+          "sha256": "9637f94792e17e82fd83297585089af02f5954039e9fcaf22ab96ad6f5a2b784"
+        },
+        {
+          "file": "hf_libero_model.safetensors.index.json.txt",
+          "url": "https://huggingface.co/mit-han-lab/Qwen3.8-27B-PEAR-LIBERO_only/resolve/63e96d966ad0af83f4eb63b79b94cadb06289bea/model.safetensors.index.json",
+          "bytes": 111110,
+          "sha256": "5b5de063e7f0fd1a0faff9eb6e600a0a801ff6eef6e499ffdbd40e3612071a3e"
+        },
+        {
+          "file": "hf_libero_chat_template.jinja.txt",
+          "url": "https://huggingface.co/mit-han-lab/Qwen3.8-27B-PEAR-LIBERO_only/resolve/63e96d966ad0af83f4eb63b79b94cadb06289bea/chat_template.jinja",
+          "bytes": 8952,
+          "sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041"
+        }
+      ],
+      "weight_files": 2,
+      "weight_bytes": 55635071336,
+      "api_url": "https://huggingface.co/api/models/mit-han-lab/Qwen3.8-27B-PEAR-LIBERO_only?blobs=true"
+    },
+    {
+      "key": "final",
+      "model": "mit-han-lab/Qwen3.8-27B-PEAR",
+      "revision": "65176e435e5fa80a059ebfafaf8215e6ad00a83e",
+      "private": false,
+      "gated": false,
+      "files": [
+        {
+          "file": "hf_final_config.json.txt",
+          "url": "https://huggingface.co/mit-han-lab/Qwen3.8-27B-PEAR/resolve/65176e435e5fa80a059ebfafaf8215e6ad00a83e/config.json",
+          "bytes": 3764,
+          "sha256": "1800260965c8239502dd9cc52258f92c362d204a39897d8ecf6a1c109c273f8f"
+        },
+        {
+          "file": "hf_final_generation_config.json.txt",
+          "url": "https://huggingface.co/mit-han-lab/Qwen3.8-27B-PEAR/resolve/65176e435e5fa80a059ebfafaf8215e6ad00a83e/generation_config.json",
+          "bytes": 214,
+          "sha256": "9637f94792e17e82fd83297585089af02f5954039e9fcaf22ab96ad6f5a2b784"
+        },
+        {
+          "file": "hf_final_model.safetensors.index.json.txt",
+          "url": "https://huggingface.co/mit-han-lab/Qwen3.8-27B-PEAR/resolve/65176e435e5fa80a059ebfafaf8215e6ad00a83e/model.safetensors.index.json",
+          "bytes": 111110,
+          "sha256": "62682c0c1e09bf9ea6ed287dd076b2641b1105b27f1224e4cb08b6b89870a10b"
+        },
+        {
+          "file": "hf_final_chat_template.jinja.txt",
+          "url": "https://huggingface.co/mit-han-lab/Qwen3.8-27B-PEAR/resolve/65176e435e5fa80a059ebfafaf8215e6ad00a83e/chat_template.jinja",
+          "bytes": 8952,
+          "sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041"
+        }
+      ],
+      "weight_files": 2,
+      "weight_bytes": 55635071360,
+      "api_url": "https://huggingface.co/api/models/mit-han-lab/Qwen3.8-27B-PEAR?blobs=true"
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "commit": "31fd1cf2052c6fc989579ee77c8046d47fc0a5eb",
+  "files": [
+    {
+      "path": "docs/getting_started/installation.md",
+      "file": "official/docs__getting_started__installation.md.txt",
+      "git_blob_sha1": "7b6fcab8d886629ef554006f8525a3347cdb1c82",
+      "bytes": 3825
+    },
+    {
+      "path": "docs/getting_started/quickstart.md",
+      "file": "official/docs__getting_started__quickstart.md.txt",
+      "git_blob_sha1": "1cd8d7ff33543f959cd34df18fa38b66c529e4ab",
+      "bytes": 3210
+    },
+    {
+      "path": "examples/models/qwen3_8_27b_pear/train/README.md",
+      "file": "official/examples__models__qwen3_8_27b_pear__train__README.md.txt",
+      "git_blob_sha1": "a01f35026f3357676dae29779306db1b8bcf19e1",
+      "bytes": 3583
+    },
+    {
+      "path": "examples/eval/README.md",
+      "file": "official/examples__eval__README.md.txt",
+      "git_blob_sha1": "13175acb4bca29370e4a8b835633ff6b4781a61b",
+      "bytes": 2566
+    },
+    {
+      "path": "examples/models/qwen3_8_27b_pear/train/run_stage1.sh",
+      "file": "official/examples__models__qwen3_8_27b_pear__train__run_stage1.sh.txt",
+      "git_blob_sha1": "e5c8186572b061eb0d1eec7ff3f53d80a1b3a9be",
+      "bytes": 7680
+    },
+    {
+      "path": "examples/models/qwen3_8_27b_pear/train/run_stage2.sh",
+      "file": "official/examples__models__qwen3_8_27b_pear__train__run_stage2.sh.txt",
+      "git_blob_sha1": "81f1cd1704c1e01e061e5766a2af0f8bdc159e67",
+      "bytes": 7678
+    },
+    {
+      "path": "examples/models/qwen3_8_27b_pear/train/run_stage3.sh",
+      "file": "official/examples__models__qwen3_8_27b_pear__train__run_stage3.sh.txt",
+      "git_blob_sha1": "d9bb1b8ee03621598fe29a7646c49579fabdc274",
+      "bytes": 9410
+    },
+    {
+      "path": "examples/eval/eval_libero.sh",
+      "file": "official/examples__eval__eval_libero.sh.txt",
+      "git_blob_sha1": "4043dc4fd20b9867823e5bf7a30825adfe3b3dc4",
+      "bytes": 6678
+    },
+    {
+      "path": "examples/models/qwen3_8_27b_pear/qwen3_8_27b.sh",
+      "file": "official/examples__models__qwen3_8_27b_pear__qwen3_8_27b.sh.txt",
+      "git_blob_sha1": "286e286e2358252fcb5b4a081b21b34f8fef3f91",
+      "bytes": 7590
+    },
+    {
+      "path": "scripts/install/versions.env",
+      "file": "official/scripts__install__versions.env.txt",
+      "git_blob_sha1": "8650bb45673fa103ebdfd64ad54eff6209fcc432",
+      "bytes": 4600
+    },
+    {
+      "path": "pear/configs/base.yaml",
+      "file": "official/pear__configs__base.yaml.txt",
+      "git_blob_sha1": "e8e8de333139f074244e5052d20fbad5afe0d7b7",
+      "bytes": 7313
+    },
+    {
+      "path": "pear/configs/training.yaml",
+      "file": "official/pear__configs__training.yaml.txt",
+      "git_blob_sha1": "cedfac40366123b3d924cadce199e1b81f1ea074",
+      "bytes": 2967
+    },
+    {
+      "path": "pear/models/qwen3_5/config.yaml",
+      "file": "official/pear__models__qwen3_5__config.yaml.txt",
+      "git_blob_sha1": "07fbefd14e345fcc7f2e5ed2929148f2c166a671",
+      "bytes": 2785
+    },
+    {
+      "path": "pear/envs/libero/configs/libero_all.json",
+      "file": "official/pear__envs__libero__configs__libero_all.json.txt",
+      "git_blob_sha1": "dcb04b73727b2053220e8f185ab96ce159d0648c",
+      "bytes": 247
+    },
+    {
+      "path": "pear/envs/libero/configs/libero_gso_all.json",
+      "file": "official/pear__envs__libero__configs__libero_gso_all.json.txt",
+      "git_blob_sha1": "52dcff8e9ad995eecc5ed74cd8e74d146d479530",
+      "bytes": 228
+    },
+    {
+      "path": "pear/envs/libero/env.py",
+      "file": "official/pear__envs__libero__env.py.txt",
+      "git_blob_sha1": "e344188c35701f3cf6e7b59cb4784264f524db11",
+      "bytes": 14099
+    },
+    {
+      "path": "pear/envs/libero/controller.py",
+      "file": "official/pear__envs__libero__controller.py.txt",
+      "git_blob_sha1": "11d1cd62d4459148307cf073a9f5bd16d6ac37a4",
+      "bytes": 17016
+    },
+    {
+      "path": "pear/agent_loop/agent_loop.py",
+      "file": "official/pear__agent_loop__agent_loop.py.txt",
+      "git_blob_sha1": "eef623b7e6623f49d9f6ebeb0a74abfd6e25a556",
+      "bytes": 12250
+    },
+    {
+      "path": "pear/agent_loop/protocol.py",
+      "file": "official/pear__agent_loop__protocol.py.txt",
+      "git_blob_sha1": "774867e013ff362f90f6af6e0f0c8d4d35e36ce2",
+      "bytes": 2238
+    },
+    {
+      "path": "pear/eval/embodied.py",
+      "file": "official/pear__eval__embodied.py.txt",
+      "git_blob_sha1": "4ff276fa132a3e2aa9caaecb4510242ccc849e4b",
+      "bytes": 9594
+    },
+    {
+      "path": "examples/models/qwen3_8_27b_pear/deploy/README.md",
+      "file": "official/examples__models__qwen3_8_27b_pear__deploy__README.md.txt",
+      "git_blob_sha1": "b4ce6ec348231ce8de4b5a791b0efac4d260857a",
+      "bytes": 7996
+    },
+    {
+      "path": "examples/eval/eval_robolab.sh",
+      "file": "official/examples__eval__eval_robolab.sh.txt",
+      "git_blob_sha1": "14c5c7a62591579c313c506406c5490ac7643e7b",
+      "bytes": 7125
+    },
+    {
+      "path": "pear/envs/robolab/configs/benchmark.json",
+      "file": "official/pear__envs__robolab__configs__benchmark.json.txt",
+      "git_blob_sha1": "6bb6279aefb00fd8751365943319b6e4c816ff5e",
+      "bytes": 3077
+    },
+    {
+      "path": "pear/envs/robolab/env.py",
+      "file": "official/pear__envs__robolab__env.py.txt",
+      "git_blob_sha1": "2018e901181cf945bf370d9c1458283145889f10",
+      "bytes": 8454
+    },
+    {
+      "path": "pear/envs/robodojo/configs/pickup_align_all.json",
+      "file": "official/pear__envs__robodojo__configs__pickup_align_all.json.txt",
+      "git_blob_sha1": "4db70ddb5998bc5b3257fa7425e2cdb8d4b128ac",
+      "bytes": 591
+    },
+    {
+      "path": "scripts/install/sim/libero_run/install.sh",
+      "file": "official/scripts__install__sim__libero_run__install.sh.txt",
+      "git_blob_sha1": "d025a1d1587fc133e4422e4de332d946a6137f05",
+      "bytes": 2560
+    },
+    {
+      "path": "scripts/install/sim/robodojo/install.sh",
+      "file": "official/scripts__install__sim__robodojo__install.sh.txt",
+      "git_blob_sha1": "1bf5f8345c6f06650673e15c77679df54ea75678",
+      "bytes": 3772
+    },
+    {
+      "path": "3rdparty/verl/UPSTREAM",
+      "file": "official/3rdparty__verl__UPSTREAM.txt",
+      "git_blob_sha1": "cfb39c233657ecc4f671126f1389ded12221bc08",
+      "bytes": 293
+    },
+    {
+      "path": "pear/configs/embodied.yaml",
+      "file": "official/pear__configs__embodied.yaml.txt",
+      "git_blob_sha1": "628c9bb972adfc2ad7d3fd1b019589106c1871c9",
+      "bytes": 913
+    },
+    {
+      "path": "pear/models/qwen3_5/tool_parser.py",
+      "file": "official/pear__models__qwen3_5__tool_parser.py.txt",
+      "git_blob_sha1": "ade18a635444d42447073b41e4e7366332e1adcf",
+      "bytes": 347
+    },
+    {
+      "path": "scripts/export_checkpoint.sh",
+      "file": "official/scripts__export_checkpoint.sh.txt",
+      "git_blob_sha1": "c476788887667f4a31171cdfe3e0235635035f89",
+      "bytes": 1758
+    },
+    {
+      "path": "scripts/download_model.sh",
+      "file": "official/scripts__download_model.sh.txt",
+      "git_blob_sha1": "2d44cae10225c168d90e7b4db5323bfdd913eacb",
+      "bytes": 2278
+    },
+    {
+      "path": "scripts/install/verl/constraints.in",
+      "file": "official/scripts__install__verl__constraints.in.txt",
+      "git_blob_sha1": "266a58210ae762abe54ffd3d55aad6ee2c41ff2c",
+      "bytes": 6416
+    }
+  ]
+}

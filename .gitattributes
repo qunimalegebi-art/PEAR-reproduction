@@ -1,0 +1,4 @@
+# Keep the upstream checkout and archived checksums byte-identical on Windows and Linux.
+upstream/** -text
+repro/来源/** -text
+repro/models/*.sh text eol=lf

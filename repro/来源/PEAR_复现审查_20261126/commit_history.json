@@ -1,0 +1,52 @@
+[
+  {
+    "sha": "31fd1cf2052c6fc989579ee77c8046d47fc0a5eb",
+    "date": "2026-11-24T21:23:22Z",
+    "message": "[deploy] feat: faster styled videos from recordings of the cameras alone, and a clearly laid-out task export with its trace page (#17)"
+  },
+  {
+    "sha": "70545994c09c97ff2ba02f8c140bddd2fe64ab90",
+    "date": "2026-11-24T21:21:31Z",
+    "message": "[deploy] perf: a station's model clients reuse one HTTP connection through a session (#18)"
+  },
+  {
+    "sha": "fc504883a58c78e8e78bf12bbd0f548913292b1b",
+    "date": "2026-11-22T06:24:48Z",
+    "message": "[3rdparty] fix: LMCache's MP connector keeps vLLM's lookahead block hashes on, so an MTP prefix hit keeps its last block (#15)"
+  },
+  {
+    "sha": "2a81b2eec95e6e6f19c3fc0a80a38aebb40a30e2",
+    "date": "2026-11-20T09:31:48Z",
+    "message": "[docs] docs: the README's MTP news links to the training variables (#10)"
+  },
+  {
+    "sha": "fd583e97d352b615bee7b083d7f2f441e60d0156",
+    "date": "2026-11-20T09:13:17Z",
+    "message": "[models, rollout, 3rdparty, examples, scripts, tests] feat: MTP speculative decoding with fused verify and drafter kernels (#8)"
+  },
+  {
+    "sha": "a7acf56f38d21f2d5a21b1dc80e0f64c27b78833",
+    "date": "2026-11-20T04:13:44Z",
+    "message": "[models, rollout, 3rdparty, install, examples, ci] chore: vLLM 0.34, LMCache 0.5.8rc1 and transformers 5.22 (#6)"
+  },
+  {
+    "sha": "faff47472fe2a4f66ed6503e9a711fa239ced223",
+    "date": "2026-11-19T06:11:13Z",
+    "message": "[docs] docs: the README's News section announces the DFlash2 checkpoint (#9)"
+  },
+  {
+    "sha": "6b23140456525b799ef9d18a324eac41d07baeac",
+    "date": "2026-11-18T09:33:36Z",
+    "message": "[deploy, install] feat: a Claude Code session service that compacts with a robot summary instruction (#7)"
+  },
+  {
+    "sha": "d604856a1b16fdccd47e22a27d4dd935e3a62014",
+    "date": "2026-11-16T07:54:42Z",
+    "message": "[docs] fix: the README's Paper link points to the paper on arXiv (#3)"
+  },
+  {
+    "sha": "f32aa1f7c2ec9c3f45630cc9f8541b3201e8e087",
+    "date": "2026-11-13T17:40:12Z",
+    "message": "[misc] feat: the first version of PEAR"
+  }
+]

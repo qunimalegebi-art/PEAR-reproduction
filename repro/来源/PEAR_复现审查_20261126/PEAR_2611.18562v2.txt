@@ -1,0 +1,1468 @@
+=== PAGE 1 ===
+Training Reasoning Models in Simulation to Natively Use Real Robots
+JiamingTang*15† ZhuoyangZhang*1 JunxianGuo*1‡ FangzhouZhao25 YilongZhao2 ZekaiLi3
+XingyangLi1 YuyangZhao4 SongBian4 ZhijianLiu35 SongHan14
+https://github.com/mit-han-lab/pear
+Input Output
+Taskinstruction “Drawasimplelinedrawingoftheattachedpicture…” Action end-effectorpose
+Robotdescription dual-armYAManditsworkspace {"left_arm":{"x":0.0,"y":0.0,"z":10.0, IK+
+"roll":0.0,"pitch":0.0,"yaw":0.0},
+Observation cameraframes armstate ...,"left_gripper":{"width":0.0},...} controller
+Robot-useRLinsimulation Real-worlddeployment
+in out
+IsaacGym
+Robot-UseAgent
+andmore
+rollouts reward
+observe reason act
+train simto
+SuccessonLIBEROduringRL(%)
+real
+100 LIBERO-Goal,Spatial,Object +LIBERO-Long
+74.4%
+50
+1.6%
+0
+0 50 100 150 200 step
+LIBERO Instructionfollowing Robustness Transfer Generalcapabilities
+FrontierVLMs,byeffort Samescene,differenttask BothtrainedonLIBEROonly Testedwhereitwasnevertrained BeforeandafterRL
+96.9 π0.5 Ours Base Ours,beforetrainingonit G A P IM QA E
+74.4 76.2 80.6 IFBench
+48.1 49.3 57.4 74.4 62.1 39.0 39.9 60.0 Real L W iv o e r E C l R d o Q Q d A A e
+1.6 0.75 53.3 0.4 10.7 0.0 M M M M M M U U M - - P P M r r M o o U V S
+Base Sol AstraOurs Sol Astra π0.5 Ours LIBERO LIBERO-Plus LIBERO-Pro Unseentasks Newrobot Realworld 0 50 100
+med. med.xhigh max max trainedon unseen unseen LIBERO-LongRoboDojopickuprealrobot Base Ours
+Figure1.Overviewofrobot-usereinforcementlearning(RURL).Likeacomputer-useagent,therobot-useagent(RUA)observesthe
+scene,reasonsinachainofthought,andgeneratesthenextend-effectorpose(top). Itistrainedwithreinforcementlearningentirely
+insimulation(left)anddeployedonarealrobot(right). Thelogosshowexamplesofsimulatorsandopen-weightmodels;wetrain
+Qwen3.8-27BinLIBEROandRoboDojo.Bottom:resultsonLIBERO,instructionfollowing,robustness,transfertounseentasks,anew
+robotandtherealworld,andgeneralcapabilities,allwithoutaharness.
+Abstract pable. We show that an open-weight 27B rea-
+soning model can be trained to use real robots
+Robot-use agents (RUAs) have emerged as a nativelythroughreinforcementlearning,entirely
+promisingapproachtogeneral-purposerobotcon- insimulationandwithoutdemonstrations. Likea
+trol.However,strongperformancehassofarbeen computer-useagent(CUA),themodelobserves
+achievedonlybyfrontierproprietarymodelssuch the environment, reasons in a chain of thought,
+as GPT-6 Astra and Claude Fable 5.2, whereas and generates the next end-effector pose, with-
+open-weightmodelsremainsubstantiallylessca- out any harness. We build a Post-training En-
+gineforAgenticRobotics(PEAR)anduseitto
+*Equalcontribution†Partofthisworkwasdoneduringanintern-
+trainthemodelonsimulatedrobottasksatscale
+shipatIncoAI.‡Partofthisworkwasdoneduringaninternship
+with robot-use reinforcement learning (RURL),
+at NVIDIA. 1MIT 2UC Berkeley 3UCSD 4NVIDIA 5Inco AI.
+mirroringhowfrontiermodelsacquirecomputer
+Correspondenceto:SongHan<songhan@mit.edu>.
+use. Wefindthattheskillsacquiredinsimulation
+Preprint.November23,2026.
+1
+6202
+voN
+02
+]OR.sc[
+2v26581.1162:viXra
+
+=== PAGE 2 ===
+TrainingReasoningModelsinSimulationtoNativelyUseRealRobots
+generalize well beyond the training tasks: they the ability to reason in a chain of thought is particularly
+transfertoanunseenrobot,totherealworld,and importantforgeneralization.
+tonovelinstructions. AftertrainingonLIBERO
+However,suchperformancehassofarbeenobtainedonly
+andRoboDojoinsimulation,themodelsucceeds
+withthestrongestproprietarymodels. Open-weightmodels
+in 60% of our trials on a real dual-arm robot,
+havelowsuccessratesonthesamebenchmarksandfailon
+whereas the base model succeeds in none. On
+somesimpletasksaswell. Severalworksbuildaharness
+LIBERO, training raises the success rate from
+thataddsskillsandcomponentssuchasthesegmentation
+1.6% to 74.4%, approaching GPT-6 Astra and
+modelSAM3(Carionetal.,2026)andturnssomemotions
+GPT-6.1Solatmaximumreasoningeffort. Com-
+intoasmallsetofoptions(Yangetal.,2026c;Luetal.,2026;
+paredwithπ ,avision-language-actionmodel
+0.5 Zhangetal.,2026c;Chuetal.,2026;Huangetal.,2026;Si
+fine-tunedondemonstrations,ourmodelissub-
+etal.,2026;RoboDojoTeam,2026). Suchaharnessallows
+stantiallymorerobusttochangesinthetaskitself.
+open-weightmodelstocompletesomeofthetasks(Yang
+OnLIBERO-Pro,π succeedsinonly0.75%of
+0.5 et al., 2026c), but it may restrict their action space and
+episodeswhenassignedanewtaskinafamiliar
+thereby make other tasks infeasible. As models become
+scenewhereasourmodelsucceedsin57.4%. Fi-
+morecapable,somecomponentsoftheharnessmayalsobe
+nally, the model retains its general capabilities,
+absorbedintothemodelsthemselves.
+withnomeasurabledegradationonninereason-
+ing,codingandvisionbenchmarks. Theseresults Computer-use agents such as OpenAI’s are trained with
+highlight robot-use reinforcement learning as a reinforcementlearning(RL)oncomputertasks(OpenAI,
+promisingcomponentoffoundation-modelpost- 2025a;b; Wang et al., 2025), and the close resemblance
+training. between the two settings suggests that robot use could
+be learned in the same way. We therefore train an open-
+weightreasoningmodelwithrobot-usereinforcementlearn-
+ing(RURL),entirelyinsimulationandwithoutdemonstra-
+1.Introduction tions. To support this long-horizon, multi-turn RURL at
+scale,webuildPEAR(aPost-trainingEngineforAgentic
+Robot-useagents(RUAs)haverecentlybecomeapromis- Robotics),aninfrastructuredesignedspecificallyfortrain-
+ingdirectionforgeneral-purposerobotcontrol(Isola,2026; ingRUAs(Section3.2). Ineachround,themodelobserves
+Yang et al., 2026c; Zhang et al., 2026c; Lu et al., 2026). cameraimagesandtherobot’sstate,reasonsaboutthetask,
+Similartoacomputer-useagent(CUA)thatoperatesacom- andoutputsthenextend-effectorpose(Figure1). Inverse
+puterfromscreenshots(OpenAI,2025a;Anthropic,2024), kinematics converts this pose into joint targets, and the
+anRUAusesavision-languagemodel(VLM)thatobserves robot’scontrollerexecutesthemovementbeforethemodel
+therobot’scameraimages,reasonsaboutthetask,andout- receivesthenextobservation. Earlierroundsremaininthe
+putsthenextend-effectorpose. BecausetheVLMoperates context,andeachepisodereceivesabinaryrewardindicat-
+therobotdirectly,RUAstakeadvantageofthebroadworld ingwhetherthetaskwascompleted(Figure2). Weprovide
+knowledge and the strong reasoning ability of a capable noperceptiontools,planners,orskilllibraries,sothemodel
+foundationmodel,whichallowsthemtogeneralizeandto itselfmustlocalizeobjects,determinehowtomanipulate
+completecomplextasks. them,andrecognizewhenanactionhasfailed. Becausethe
+modelspecifiesposesratherthanjointcommandsandeach
+RUAsbuiltonfrontiermodelssuchasGPT-6Astra(Ope-
+robot’sowninversekinematicsandcontrollerexecutethem,
+nAI,2026b;Pikusetal.,2026;Liuetal.,2026a)andClaude
+thesameinterfaceappliesinsimulationandonarealrobot.
+Fable5.2(Anthropic,2026)haveshownexceptionalgen-
+eralizationandlanguagefollowing. OnRoboDojo(Chen Although the model is trained entirely in simulation, the
+etal.,2026;Zhangetal.,2026b)andRoboLab(Yangetal., skillsitlearnstransferwelltotherealworld. Wetrainthe
+2026b;a;SenseNovaetal.,2026),agentsbuiltonGPT-6As- modelfirstonLIBERO(Liuetal.,2023)andthenontwo
+trahaveoutperformedthebestpreviouspolicies.Incontrast, tasksinRoboDojo(Chenetal.,2026). Onarealdual-arm
+vision-language-action models (VLAs) (Zitkovich et al., robotthatitneverencounteredduringtraining,themodel
+2023;Kimetal.,2025;Blacketal.,2025b;a)fine-tunedon thencompletes60%ofourtrials,whereasthebasemodel
+task-specificdemonstrationsoftenstruggletogeneralizeto completesnone(Section4.4). Thecheckpointtrainedonly
+newgoalsandfollownovelinstructions(Liuetal.,2025a; onthesingle-armLIBEROtasksalsosucceedsin23%of
+Zhouetal.,2025;Feietal.,2026;Fangetal.,2026;Kim thetrials. Theseresultssuggestthatsimulation-basedRL
+etal.,2026;Hou&Zhao,2026;Zhangetal.,2026a). Two canequipgeneral-purposereasoningmodelswithrobot-use
+factorsmaycontributetotheperformanceoffrontierRUAs: skillsthattransfertounseenreal-worldembodiments.
+the models have been trained for computer use, and they
+Ourmainfindingsareasfollows:
+havestrongspatialreasoningabilities. Wehypothesizethat
+2
+
+=== PAGE 3 ===
+TrainingReasoningModelsinSimulationtoNativelyUseRealRobots
+Observe Reason Act Execute
+Computer-use “TheSavebuttonisatthe Operating
+click(812, 431)
+agent topright.” system
+forcomparison
+Ascreenshot Reasoning,intext Aclickorakeystroke Movesthecursorandclicks
+Nextround
+{"left_arm": {
+“Thegripperisrightabove
+Robot-use "x": 0.0, "y": 1.0, IK+
+theeraser.Lowerituntilthe
+agent fingersareoneitherside.” "z": -17.4, ...}, controller
+...}
+Cameraandarmstate Achainofthought Theend-effector’snextpose Movesthearmtothatpose
+Nextround
+Context
+theepisode, Instruction Round1 {} ··· Roundt−1 {} Roundt {}
+roundbyround
+Figure2.Oneroundofrobotuse.Acomputer-useagent(top)observesascreenshot,reasonsaboutthetaskandoutputsaclickora
+keystroke,whichtheoperatingsystemexecutes.Ourmodel(bottom)operatesarobotinasimilarway:itobservesthecameraviewsand
+thearm’sstate,reasonsinachainofthoughtandoutputstheend-effector’snextpose,andinversekinematicsandthearm’scontrollerthen
+movethearm.Eachroundisaddedtothecontext,whichalsoholdstheinstructionandallearlierrounds.Thesamestepsareusedin
+simulationandontherealrobot.
+• ApproachingfrontiermodelsonLIBERO.Themodel • Retained general capabilities. Robot-use training
+improves from 1.6% to 74.4% on LIBERO, outper- causesnomeasurablelossinperformanceonninereason-
+formsGPT-6.1Sol(OpenAI,2026a)andGPT-6Astraat ing,codingandvisionbenchmarks(Section4.5). This
+mediumeffort(48.1%and49.3%),andclosesmostof resultsuggeststhatRURLcanbeincludedasacompo-
+thegaptothematmaximumeffort(76.2%and80.6%; nentoffoundation-modelpost-training.
+Section4.1).
+• Robustness and instruction following. The model
+2.RelatedWork
+remains robust when its training tasks are perturbed
+and follows instructions it has never seen. LIBERO- Robot-use agents. Frontier VLMs such as GPT-6 As-
+Pro (Zhou et al., 2025) changes LIBERO’s goals and tra(OpenAI,2026b)havebeenevaluatedasRUAsinsimu-
+layouts,andonthisbenchmarkthemodeloutperforms lationandonrealrobots(Zhangetal.,2026b;Yangetal.,
+the VLA π 0.5 (Black et al., 2025a) (62.1% vs. 53.3%; 2026a;SenseNovaetal.,2026;Leetetal.,2026;Liuetal.,
+Section4.2). 2026a),andRoboDojo(Chenetal.,2026)ranksrobotagents
+• Zero-shottransfertounseentasksandrobots. With- inaseparatetrack(RoboDojoTeam,2026). Manyrecent
+outanytrainingonLIBERO-Long, themodelreaches worksbuildRUAharnessesthatprovideperceptiontools,
+39.0%onthissuite,onwhichthebasemodelsucceeds skill libraries, motion primitives, memory or code execu-
+in 0.4% of episodes. On two RoboDojo tasks with a tion, including ORA (Yang et al., 2026c), ASPIRE (Lu
+dual-armrobot,themodeltrainedonlyonLIBEROsuc- et al., 2026), Harness VLA (Zhang et al., 2026c), Open-
+ceedsin39.9%and17.0%ofepisodes,comparedwith RUA (Chu et al., 2026), RAX (Huang et al., 2026), uni-
+10.7%and13.0%forthebasemodel. OnRoboLab-120, robot-agent(Yuanetal.,2026)andPyRUA-Lean(Sietal.,
+training only on LIBERO raises the success rate from 2026). Concurrent work also trains open-weight models
+5.4%to22.1%,andthemodeltrainedonLIBEROand insidesuchharnesses,withRLinPyRUA-Leanandwith
+RoboDojooutperformstheπ entryontheRoboLab supervisedfine-tuningfollowedbymulti-turnRLinCaP-
+0.5
+leaderboard(37.3%vs.28.0%;Section4.3). tain(Fanetal.,2026),AgenticRoboRL(Liuetal.,2026b)
+• Sim-to-realtransfer. Theskillsalsotransferzero-shot andZAP(Pikusetal.,2026). Incontrast,ourmodelusesno
+fromsimulationtotherealworld: withoutanyreal-robot harnessandnodemonstrations. ItistrainedwithRLalone
+data,themodeltrainedonLIBEROandRoboDojosuc- andtransfersfromsimulationtoarealrobot.
+ceedsin60%ofourtrialsonarealdual-armrobotand
+RLforcomputer-useagents.Computer-useagentsoperate
+themodeltrainedonlyonLIBEROin23%,whereasthe
+acomputerfromscreenshots(OpenAI,2025a;Anthropic,
+basemodelsucceedsinnone(Section4.4).Beyondthese
+2024; Qin et al., 2025) and are evaluated on benchmarks
+trials,themodelalsoperformsreasoningtasksunlikeany
+suchasOSWorld(Xieetal.,2024)andWebArena(Zhou
+seenduringtraining: itdrawsasimplelineversionofa
+etal.,2024).OpenAIreportsthatitsagentistrainedwithsu-
+paintingonawhiteboardandselectsasuitablereagent
+pervisedlearningfollowedbyRL(OpenAI,2025b). Open-
+totestwhetherasolutionisalkaline(Figure7c).
+weightagentshavebeentrainedwithonlinemulti-turnRL
+3
+
+=== PAGE 4 ===
+TrainingReasoningModelsinSimulationtoNativelyUseRealRobots
+100
+50
+0
+0 50 100 150 200
+RLstep
+)%(sseccuS
+(a)Trainingcurve (b)Oursvs.frontierVLMs
+LIBERO-Goal,Spatial,Object +LIBERO-Long
+80.6 74.4 76.2
+74.4 48.1 49.3
+69.5
+64.0
+1.6
+Base Sol Astra Ours Sol Astra
+medium medium xhigh max max
+Figure3.TrainingcurveonLIBEROandcomparisonwithfrontierVLMs.(a)ThesuccessrateoftrainingrolloutsperRLstep(thin
+line)andsmoothed(thickline);LIBERO-Longisaddedatstep149,andthediamondsarethesamerunevaluatedonLIBERO’s2,000
+episodes.(b)Thebasemodel,ourmodelatxhigh,theeffortusedint1raining,andGPT-6.1Sol(OpenAI,2026a)andGPT-6Astra(OpenAI,
+2026b)atmediumandmaxeffort,onLIBERO’s2,000evaluationepisodes;allmodelsusethesameprotocol,andeffortiseachmodel’s
+ownsettingforhowlongitreasons.
+on Android devices in DigiRL (Bai et al., 2024), on the oftheseabilitiesthroughRLonrobottasksinsimulation
+web in WebRL (Qi et al., 2025) and on desktop operat- (Section3.2).
+ing systems in UI-TARS-2 (Wang et al., 2025). RL with
+Thesystempromptstatestheprotocolofthisinteraction,de-
+verifiablerewardsisalsowidelyusedtotrainlongchains
+scribestherobot’scoordinateframeandcameras,andgives
+of thought (Shao et al., 2024; Guo et al., 2025; Yu et al.,
+thetaskinstruction(SectionH).Theprotocoldescribesa
+2025). RLonanewtaskerodesamodel’sotherskillsless
+robot as a set of named parts with named quantities: the
+thansupervisedfine-tuningdoes(Shenfeldetal.,2026),and
+position and orientation of each arm’s end effector. The
+itgeneralizesbetter(Chuetal.,2025). RURLappliesthis
+state lists the current value of every quantity as a JSON
+recipetosimulatedrobottasksandusesthereasoningmodel
+object,andanactionisaJSONobjectofthesamestructure
+itselfasthepolicy.
+thatgivesthechangeofeveryquantity,incentimetersand
+radians. Thecontrollermovestherobotuntileverytargetis
+3.Robot-UseReinforcementLearning reachedandtherobotisatrest,oruntiltherobotisblocked
+shortofatarget.Anepisodeendswhenthesimulatorreports
+Our goal is to train a reasoning model in simulation to
+success,whenthebenchmark’ssteplimitorthetokenbud-
+usearealrobot. Wefirstdescribehowarobot-useagent
+getofthecontextisreached,orwhenaresponsecontains
+operatesarobotandtheprotocolthatweuseinsimulation
+novalidaction.
+and on the real robot (Section 3.1). We then present our
+traininginfrastructurePEARandtheRLalgorithmthatit Becauseanactionisapose-leveltargetandthecontroller
+runs(Section3.2). Becausethebasemodelrarelysucceeds staysoutsidethemodel,theprotocolisidenticalforevery
+atfirst,trainingfollowsacurriculum(Section3.3). robot: onlythelistofpartsandthedescriptionoftherobot
+changebetweenLIBERO’ssingle-armFranka(Liuetal.,
+3.1.Robot-useagent 2023),RoboDojo’sdual-armARX(Chenetal.,2026)and
+therealdual-armYAM.Deploymentonarealrobotthere-
+Acomputer-useagent(OpenAI,2025a;Anthropic,2024)
+forerequiresnofurthertraining: themodelactsthroughthe
+observesascreenshot,reasonsaboutthetask,andoutputs
+sameprotocol,thepromptdescribestherealrobot’sframe
+a click or a keystroke, which the operating system then
+andcameras, andtherobot’sowninversekinematicsand
+executes(Figure2,top). Ourmodeloperatesarobot(Isola,
+controllerexecutetheactions.
+2026)inthesameway(Figure2,bottom). Ineachround,it
+observesthecameraframesandthearm’sstate,reasonsina
+3.2.PEAR:aPost-trainingEngineforAgenticRobotics
+chainofthought,andoutputstheend-effector’snextpose.
+Inversekinematicsthenconvertsthisposeintojointangles, We build PEAR, an infrastructure for training RUAs, on
+andthearm’scontrollerexecutesthemove. top of verl (Sheng et al., 2025) and LMCache (Liu et al.,
+2025b). We train the model with reinforcement learning
+Weusenoperceptiontools,graspormotionplanners(Yang
+onrobottasksinsimulation,followingtherecipeusedfor
+et al., 2026c), or skill libraries (Zhang et al., 2026c; Lu
+computeruse(OpenAI,2025a;b;Wangetal.,2025). Let
+etal.,2026),sothemodelitselfhastolocalizetheobjectsin
+τ = (o ,y ,...,o ,y ) denote an episode, where o is
+thecameraframes,determinehowtoreachandmanipulate 1 1 T T t
+the observation of round t and y the model’s response,
+them,anddetectwhenamovehasfailed.Earlierroundsand t
+whichcontainsitsreasoninganditsaction. Thepolicyπ
+theinstructionremaininthecontext,soeachdecisioncan θ
+generateseachresponsetokenbytokengiventhecontext
+taketheentireepisodeintoaccount. Themodelacquiresall
+4
+
+=== PAGE 5 ===
+TrainingReasoningModelsinSimulationtoNativelyUseRealRobots
+100
+80
+60
+40
+LIBERO LIBERO-Plus LIBERO-Pro
+trainedon unseen unseen
+)%(sseccuS
+π0.5 Ours
+(a)Oursvs.π (b)Unseentask (c)Unseenlayout
+0.5
+100
+96.9 96.9 96.9
+85.7
+74.4 −17.0 74.4 −16.9 −96.2 −76.1
+50 57.4 57.5
+74.4 62.1
+62.2
+53.3
+20.8
+0.75
+0
+LIBERO LIBERO-Pro LIBERO LIBERO-Pro LIBERO LIBERO-Pro LIBERO LIBERO-Pro
+π0.5 Ours π0.5 Ours
+Figure4.Comparisonwithπ onLIBERO,LIBERO-PlusandLIBERO-Pro.BothpoliciesaretrainedonlyonLIBERO:π with
+0.5 0.5
+supervisedfine-tuningondemonstrationsandourmodelwithRURL.(a)SuccessrateonLIBEROandonthetwoperturbedbenchmarks.
+(b,c)TwoofLIBERO-Pro’sperturbations,anunseentaskinatraini1ngsceneandswappedobjectpositions;thearrowgivesthedropfrom
+LIBERO.Theπ resultsarefrompriorwork(PhysicalIntelligence,2025;Yanetal.,2026;Zhouetal.,2025).
+0.5
+h =(p,o ,y ,...,o ),wherepisthesystemprompt. The to keep the prefix cache hit rate high. For the policy up-
+t 1 1 t
+rewardR(τ)is1ifthesimulatorreportssuccessbytheend date,awholeepisodeformsonetrainingsequence,which
+oftheepisodeand0otherwise,andtrainingmaximizesits wefitinmemorybycombiningFSDP(Zhaoetal.,2023)
+expectationoverthetrainingtasks. withsequenceparallelism(Jacobsetal.,2024)andgradi-
+entcheckpointing(Chenetal.,2016). SectionAgivesthe
+Weusethegroup-normalizedadvantagesofGRPO(Shao
+configurationforeachtypeofGPU.
+etal.,2024): wesamplegroupsofGepisodesτ ,...,τ
+1 G
+thatshareataskandaninitialstateandset
+3.3.Trainingcurriculum
+R(τ )−mean R(τ )
+Aˆ i = s i td R(τ ) j +ϵ j , (1) With a binary reward, the advantage in Equation (1) is
+j j nonzero only in groups that contain both successful and
+whereϵ isasmall constant. Everygenerated tokenofan failedepisodes,soataskonwhichthemodelneversucceeds
+episode receives the advantage of that episode, whether providesnolearningsignal. Atthestartoftraining,almost
+itbelongstothereasoningortoanactionandwhichever everyepisodefails: thebasemodelsucceedsinabout2%of
+rounditisin,andthegradientestimateaveragesovertheN episodesonLIBERO’sSpatial,ObjectandGoalsuites,in
+generatedtokensofabatch: 0.4%onitslong-horizonsuiteLIBERO-Long,andalmost
+neveronmostRoboDojotasks.
+g = 1 (cid:88) Aˆ (cid:88)(cid:104) ∇ logπ (cid:0) yk |ck (cid:1)
+N i θ θ i,t i,t Wethereforetrainfirstonthetasksthatalreadyprovidea
+i t,k (2) signalandrelyontransfertoextendittotheothers. The
+−E ∇ logπ (cid:0) v |ck (cid:1)(cid:105) , skills learned on the first tasks can raise the success rate
+v µ( ck ) θ θ i,t
+∼ ·| i,t on tasks that the model has not been trained on, and we
+addsuchtaskstotrainingoncethemodelbeginstosucceed
+where yk is the k-th token of the response in round t of
+i,t on them. In our experiments, training proceeds in three
+episode i, ck = (h ,y<k) is its context, and µ is the
+i,t i,t i,t stages: LIBERO’s Goal, Spatial and Object suites, then
+policythatgeneratedtheepisode. ThefirsttermistheRE-
+allfourLIBEROsuites,andthenthetwoRoboDojotasks
+INFORCEestimator(Williams,1992)withthegroupmean
+thatprovidethestrongestsignalaftertrainingonLIBERO
+asabaseline,usedwithoutPPOclipping(Schulmanetal.,
+(general pickup and align blocks; Section 4). Ex-
+2017). Rolloutsandupdatesrunfullyasynchronously,so
+cludingLIBERO-Longfromthefirststagealsoprovidesa
+µlagsoneortwoversionsbehindthepolicybeingtrained.
+cleantestoftransfer(Section4.3).
+Thesecondtermisthescore-centeringcorrection(Marek
+&Ryabinin,2026)forthismismatch. Weusethiscorrec-
+tionalone,withouttruncatedimportancesampling. Asin 4.Experiments
+DAPO (Yu et al., 2025), groups in which every episode
+Training. We train the open-weight reasoning model
+succeedsoreveryepisodefailsarediscardedandreplaced
+Qwen3.8-27B(QwenTeam,2026)withthecurriculumof
+becausetheiradvantagesarezero.
+Section3.3: 148stepsonLIBERO’sGoal,SpatialandOb-
+Trainingislong-horizon,multi-roundagenticRL,soahigh ject suites, steps 149 to 225 on all four suites, and 115
+prefix-cachehitrateisimportantforefficientrollouts. We furtherstepsonthetwoRoboDojotasks. Werefertothe
+thereforeuseLMCachetooffloadtheprefixKVcacheto checkpointatstep225astheLIBERO-onlymodelandla-
+CPUmemoryandlimitthenumberofconcurrentepisodes
+5
+
+=== PAGE 6 ===
+TrainingReasoningModelsinSimulationtoNativelyUseRealRobots
+50
+25
+0
+Base RLwithout RLwith
+LIBERO-Long LIBERO-Long
+)%(sseccuS
+(a)Zero-shotonLIBERO-Long (b)Zero-shotonRoboDojo (c)Zero-shotonRoboLab-120
+53.2
+39.9
+39.0 37.3 36.8
++29.2 17.0 22 + .1 31.9 28.0 25.7
++38.6 10.7 13.0 +4.0 +16.7
+5.4 7.2
+0.4
+BaseOurs BaseOurs Base Ours Ours Cosmos3- π0.5 DreamZeroGR00T
+generalpickup alignblocks (LIBEROonly) Nano-Policy N1.6
+Figure5.Zero-shotsuccessrateonunseentasks,anewsimulatorandrobot,andanewbenchmark.(a)RLwithoutLIBERO-Longis
+trainedontheotherthreeLIBEROsuites;RLwithLIBERO-Long,thesamerunafterLIBERO-Longisadded,isshownforreference.(b)
+RoboDojo,adifferentsimulatorwithadual-armARX,afterRLonL1IBEROonly;errorbarsare95%Wilsonintervals.(c)RoboLab-120,
+athirdbenchmark,againstfourgeneralistrobotpoliciesfromtheRoboLableaderboard(NVIDIA,2026c),allDROID(Khazatskyetal.,
+2024)checkpoints.
+belitOurs(LIBEROonly)infiguresandtables. Thelast resultsarefromtheopenpirepository(PhysicalIntelligence,
+checkpointisthefinalmodel,Qwen3.8-27B-PEAR,which 2025), its LIBERO-Plus result is from Yan et al. (2026),
+wedeployontherealrobotandlabelOurs. anditsLIBERO-Proresultsaretheper-suiteresultsofZhou
+etal.(2025)averagedoverthefoursuites. OnRoboLab-
+Evaluation. OnLIBERO(Liuetal.,2023),wereportthe
+120,wecomparewithfourgeneralistrobotpoliciesfrom
+successrateoverits2,000evaluationepisodes(50foreach
+the RoboLab leaderboard (NVIDIA, 2026c): Cosmos3-
+of its 40 tasks). LIBERO-Plus (Fei et al., 2026) perturbs
+Nano-Policy(NVIDIA,2026a),π ,DreamZero(Yeetal.,
+LIBEROalongsevendimensions: camera,lighting,back- 0.5
+2026) and GR00T N1.6 (NVIDIA GEAR Team, 2025).
+ground,sensornoise,instructionwording,layoutandthe
+All four are checkpoints trained on the real-robot dataset
+robot’sinitialstate(10,030episodesforourmodel). From
+DROID(Khazatskyetal.,2024)andevaluatedbytheRobo-
+LIBERO-Pro(Zhouetal.,2025),weusefourperturbation
+Laborganizers,sothisπ isadifferentcheckpointfrom
+types(2,000episodeseachforourmodel): adifferenttask 0.5
+theLIBEROoneabove.
+in the same scene, swapped object positions, a reworded
+instructionandrestyledobjects. InRoboDojo(Chenetal.,
+4.1.LearningrobotuseonLIBERO
+2026),weevaluategeneral pickupandalign blocks
+with163to200episodespertaskandreport95%Wilson RL improves the policy from a near-zero start. On Goal,
+intervals. RoboLab-120(Yangetal.,2026b)comprises120 SpatialandObject,thebasemodelsucceedsinabout2%of
+tabletop tasks at three levels of difficulty, performed by rollouts,soalmosteveryrolloutendswithnoreward. The
+a single-arm Franka with a Robotiq gripper. We run ten trainingsuccessrateonthesethreesuitesstillrisestoabout
+episodespertask(1,200intotal)andreportthemeanoftwo 70% within 148 steps (Figure 3a). The skills learned on
+evaluationrunsforthefinalmodel. Ontherealdual-arm thesethreesuitesalsotransferwelltotasksthatthemodel
+YAM,werun30trialsforeachmodel: twoineachoffive hasneverbeentrainedon. Atstep148,beforeitistrained
+sceneswiththeinstruction“Usethesetsquaretopushthe onLIBERO-Long,themodelsolves39.0%ofit,upfrom
+three blocks into a straight, aligned row, then release the 0.4% for the base model (Figure 5a). Its success rate on
+setsquareandresettherobotarm”andtwoforeachoften LIBEROasawholeis64.0%atthispoint,andwereturn
+objectswiththeinstruction“Pickupthe⟨object⟩by10cm.” to this transferin Section 4.3. Training on allfour suites
+Atrialfailsifittakesmorethan25roundsorifthemodel fromstep149thenraisesthesuccessrateto69.5%atstep
+reasonsformorethan32ktokensinasingleround. When 184andto74.4%atstep225,eachabout5pointsabovethe
+themodeloutputsaninvalidactionthatinversekinematics last. At74.4%,ourmodelapproachesGPT-6Astra(80.6%;
+cannotsolve,itretries,andtheretryalsocountsasaround. OpenAI,2026b)andGPT-6.1Sol(76.2%;OpenAI,2026a)
+Unlessstatedotherwise,ourmodelsrunatxhigheffort. atmaxeffortandexceedsbothatmediumeffort(49.3%and
+48.1%;Figure3b).
+Baselines. Frontiervision-languagemodelsusethesame
+protocolasourmodel(Section3.1): GPT-6.1Sol(OpenAI, Theseresultsshowthatabasemodelwithalowinitialsuc-
+2026a)andGPT-6Astra(OpenAI,2026b)atthemedium cessratecanbetrainedtoahighsuccessratewithRLalone,
+and max effort settings. Effort is each model’s own set- from1.6%to74.4%inthiscase. Thecapabilityitacquires
+tingforhowlongitreasons. π 0.5 (Blacketal.,2025a)is is also general rather than specific to LIBERO’s training
+a VLA supervised fine-tuned on demonstrations of every tasks: thefollowingsectionsshowthatthemodelremains
+LIBEROtask. Wedonotevaluateπ 0.5 ourselvesanduse robustwhenLIBERO’sscenesandtasksareperturbed,fol-
+results reported for its released checkpoint. Its LIBERO lowsinstructionsitwasnevertrainedon(Section4.2),and
+6
+
+=== PAGE 7 ===
+TrainingReasoningModelsinSimulationtoNativelyUseRealRobots
+100
+50
+0
+0 20 40 60 80 100
+RLstep
+)%(sseccuS
+Base Ours(LIBEROonly) Ours
+(a)RLonRoboDojo(subset) (b)BeforeandafterRLonRoboDojo
+78.8
+73.0 71.2
+39.9 +31.3 +61.8
+24.3
+17.0
+10.7 13.0
+general align
+pickup blocks
+Figure6.TrainingcurveonRoboDojosubsetandsuccessratebeforeandafterRL.ThefinalmodelcontinuesfromtheLIBERO-only
+modelwithRURLontwoRoboDojotasks,entirelyinsimulation.(a)SuccessrateoftrainingrolloutsperRLstep(thinline)andsmoothed
+(thickline).(b)Successrateonthetwotasksbeforeandafterthistr1aining;errorbarsare95%Wilsonintervals.
+transferstoanewbenchmark,anewrobotandtherealworld motion has to change, whereas our model loses between
+(Sections4.3and4.4). 1and17pointsoneachperturbationbutkeepsfollowing
+theinstruction. Thisdifferencemaycomefromimitating
+4.2.Robustnessandinstructionfollowing demonstrationsversusreasoningaboutthetask: ourmodel
+keepsthebasemodel’sabilitytoreadaninstructionanda
+Trained only on LIBERO, our model generalizes beyond
+scene,andRLteachesittoactonwhatitreads.
+its training tasks: it remains robust when they are per-
+turbedandfollowsinstructionsthatithasneverseen(Fig-
+4.3.Zero-shottransfertounseentasksandrobots
+ure4). π (Blacketal.,2025a)outperformsourmodelon
+0.5
+LIBERO,whereitissupervisedfine-tunedondemonstra- Without training on LIBERO-Long episodes, our model
+tionsofeverytask,butitlosesthisleadwhenatask’sgoal reaches 39.0% on LIBERO-Long, where the base model
+orobjectlayoutchanges. WetestbothpoliciesonLIBERO- succeedsin0.4%ofepisodes(Figure5a). RLcouldhardly
+Plus(Feietal.,2026)andLIBERO-Pro(Zhouetal.,2025), havelearnedLIBERO-Longfromthebasemodel,becausea
+whichperturbthetrainingtasksinwaysthatneitherpolicy modelthatalmostneversucceedsreceivesalmostnoreward
+has seen. LIBERO-Plus mainly perturbs the observation, andhaslittletolearnfrom. Transferfromtheotherthree
+suchasthecamera,thelighting,thebackgroundandsen- suiteschangesthis: whenLIBERO-Longisaddedtotrain-
+sornoise,andthetwopoliciesloseasimilaramountonit: ingatstep149,themodel’ssuccessesonitgiveRLasignal
+11.2pointsforπ and12.2forourmodel. LIBERO-Pro totrainon,anditssuccessrateonLIBERO-Longreaches
+0.5
+alsochangesthegoalsandtheobjectlayouts. Ourmodel 53.2%.
+againlosesabout12pointsthere,butπ loses43.6,soits
+0.5 The skills also transfer when both the simulator and
+22.5-point leadon LIBERO becomesan 8.8-pointdeficit
+the robot change. RoboDojo (Chen et al., 2026) is
+(Figure4a).
+a different environment, and its tasks use a dual-arm
+Ourmodel’sleadonLIBERO-Procomesfromthepertur- ARX instead of LIBERO’s single-arm Franka. Trained
+bations that change what the robot has to do. The task only on LIBERO, our model succeeds in 39.9% of Ro-
+perturbationkeepsatrainingsceneanditsinitialstatebut boDojo’s general pickup episodes and 17.0% of its
+gives an instruction for a different task. π falls from align blocksepisodes,comparedwith10.7%and13.0%
+0.5
+96.9%onLIBEROto0.75%,adropof96.2points,while forthebasemodel(Figure5b). Whatthemodellearnson
+ourmodelfallsfrom74.4%to57.4%,adropof17.0points LIBEROisthereforenottiedtoLIBERO’ssimulatororto
+(Figure4b). π tendstocarryoutthetaskitwastrainedon itsrobot.
+0.5
+inthatscene,whileourmodeldoeswhatthenewinstruction
+We also evaluate the final model zero-shot on RoboLab-
+asks. Thepositionperturbationteststhesameabilityfrom
+120 (Yang et al., 2026b), a third simulation benchmark.
+theotherside: itkeepstheinstructionbutswapstheobjects’
+It was trained with RL only on LIBERO and RoboDojo
+positions,sofollowingtheinstructionnowtakesadifferent
+(Section3.3),andRoboLab’stasksandscenesarenewto
+motion. π dropsby76.1pointsto20.8%,andourmodel
+0.5 it. Itsucceedsin37.3%ofRoboLab-120’s1,200episodes,
+by16.9pointsto57.5%(Figure4c).
+while the base model succeeds in 5.4%. This is on par
+π stillleadsontheothertwoperturbations,whichreword withCosmos3-Nano-Policy(NVIDIA,2026a)at36.8%and
+0.5
+theinstructionorrestyletheobjectsbutleavetheoriginal aboveπ (Blacketal.,2025a)at28.0%,DreamZero(Ye
+0.5
+taskinplace(Figure10b). Thus,π remainsrobustwhen etal.,2026)at25.7%andGR00TN1.6(NVIDIAGEAR
+0.5
+themotionitwasshownisstillcorrectandfailswhenthe Team,2025)at7.2%,fourgeneralistrobotpoliciesonthe
+7
+
+=== PAGE 8 ===
+TrainingReasoningModelsinSimulationtoNativelyUseRealRobots
+(a)Generalpickup “Pickupthe object by10cm.”
+⟨ ⟩
+esaB
+sruO
+75
+50
+25
+0
+Base Ours Ours
+(LIBEROonly)
+Dishwashingliquid Remotecontrol Spraycan
+)%(sseccuS
+12/20
+6/20
+0/20
+(b)Alignblocks “Usethesetsquaretopushthethreeblocksintoastraight,alignedrow,thenreleasethesetsquareandresettherobotarm.”
+1
+esaB
+sruO
+75
+Round1 Round3 Round25
+50
+25
+Round1 Round3 Round8
+0
+Base Ours Ours
+(LIBEROonly)
+)%(sseccuS
+6/10
+1/10
+0/10
+(c)Reasoningtasks
+Copyapainting. Chemistryexperiment.
+1
+Drawasimplelinedrawingoftheattachedpictureonthewhiteboard. Chooseasuitablereagenttotestwhetherthissolutionisalkaline.
+Figure7.Real-robotevaluationonadual-armYAM.Ourtrainingdoesnotincludethisrobotandusesnoreal-robotdata.(a)General
+pickup:threetrialsinwhichthefinalmodelpicksuptheobjectandthebasemodeldoesnot;thebarchartgiveseachmodel’ssuccessful
+trialsoutof20,twoforeachoftenobjects.(b)Alignblocks:threeroundsofonetrialinwhichthefinalmodelsucceedsandthebase
+modelfails;thebarchartgiveseachmodel’ssuccessfultrialsoutoften.(c)Reasoningtasks:thefinalmodeldrawsasimplelineversion
+ofapaintingandselectsareagentthatshowswhetherasolutionisalkaline.
+RoboLableaderboard(NVIDIA,2026c)(Figure5c). The Thesuccessfultrialsofthefinalmodeltakebetween7and
+LIBERO-onlymodelsucceedsin22.1%. SectionDreports 24roundsandusebetween23kand132ktokensofcontext;
+theresultsbytaskdifficulty. SectionGlistseverytrialandthecauseofeachfailure.
+Reasoning tasks. The trials above repeat the two tasks
+4.4.Sim-to-realtransfer
+on which the final model was trained in RoboDojo. We
+StartingfromtheLIBERO-onlymodel,wecontinuetraining additionallygiveittworeasoningtasks,whichwedefineas
+withRLontwoRoboDojotasks,entirelyinsimulation. RL tasksthathavenocounterpartinitstrainingandthatdepend
+workshereasitdoesonLIBERO,onadifferentsimulator on reasoning about what to do rather than on a trained
+and a dual-arm robot: in 115 steps, the training success motion(Figure7c). Forsuchtasks,thepromptdescribesthe
+rateonthetwotasksrisesfromabout25%toabout70% robotandthetaskindetail(Section5). Givenapictureof
+(Figure6a). EvaluatedinRoboDojo,thefinalmodelsuc- TheStarryNight,thefinalmodeldrawsasimplelineversion
+ceedsin71.2%ofgeneral pickupepisodesand78.8%of ofthepaintingonawhiteboard. Totestwhetherasolution
+align blocksepisodes,upfrom39.9%and17.0%before isalkaline,itselectsphenolphthaleinratherthaniodineor
+thisstage(Figure6b). ethanolbecausephenolphthaleinturnspinkinanalkaline
+solution, and the solution turns pink once the reagent is
+Wethenevaluatethemodelszero-shotonarealdual-arm
+added. Suchtasksrequireworldknowledgeandreasoning
+YAM,arobotthatnomodelwastrainedon. Withoutany
+ability,whichstemfromthefoundationmodel.
+real-robotdata,thefinalmodelsucceedsin18of30trials,
+whereasthebasemodelsucceedsinnone. TheLIBERO-
+onlymodelsucceedsin7ofthe30trials, althoughithas
+seen neither these tasks nor this robot (Figure 7a and b).
+8
+
+=== PAGE 9 ===
+TrainingReasoningModelsinSimulationtoNativelyUseRealRobots
+ChangeafterRL
+4
+AIME 98.3 98.5 +0.2 →
+GPQA 89.6 89.7 +0.1
+→
+IFBench 73.0 72.7 0.3
+→ − 2
+LiveCode 88.0 88.4 +0.4
+→
+RealWorldQA 84.1 83.7 0.4
+→ −
+ERQA 68.5 66.5 2.0
+→ −
+MMMU 80.7 81.0 +0.3 0
+→ low xhigh
+MMMU-ProS 77.3 77.6 +0.3
+→
+MMMU-ProV 75.4 75.4 +0.1
+→
+6 4 2 0 +2
+− − −
+Points
+Figure8.GeneralbenchmarksbeforeandafterRL.Thefinal
+modelagainstthebasemodelonthesamequestions:thechange
+inscore(dots)withitspaired951%interval(lines),andthescores
+beforeandafterRLbesideeachname.ThebenchmarksareAIME
+2026,GPQADiamond,IFBench,LiveCodeBenchv6(LiveCode),
+RealWorldQA,ERQA,theMMMUvalidationsetandMMMU-
+Proinitsstandard(S)andvision(V)settings;themeanchange
+overthenineis−0.15points.Table6givesthefullnumbersand
+theevaluationsettings.
+4.5.Retaininggeneralcapabilities
+Wecomparethefinalmodelwiththebasemodelonthesame
+questions using paired comparisons. On all nine bench-
+marks(MAA,2026;Reinetal.,2024;Pyatkinetal.,2025;
+Jainetal.,2025;xAI,2024;GeminiRoboticsTeametal.,
+2025;Yueetal.,2024;2025),the95%intervalincludeszero
+(Figure8). ThisisconsistentwiththefindingthatRLona
+newtaskerodesamodel’sotherskillslessthansupervised
+fine-tuningdoes(Shenfeldetal.,2026).
+While reaching 75.0% on RoboDojo’s general pickup
+andalign blocks,thefinalmodelscores98.5onAIME
+2026(MAA,2026),89.7onGPQADiamond(Reinetal.,
+2024)and88.4onLiveCodeBench(Jainetal.,2025),and
+remainswithintwopointsofthebasemodeloneveryvision
+benchmark. The same model now reasons, writes code,
+answersquestionsaboutimagesandusesarobot.
+4.6.Reasoningeffortandinferencespeed
+Althoughthemodelistrainedonlyatxhigheffort,theeffort
+setting in the chat template controls how long it reasons.
+No RL rollout runs at a lower setting, yet at low effort
+themodeluses0.86kthinkingtokensperroundinsteadof
+3.23k (Figure 9a), so RL at a single effort has not fixed
+thelengthofitsreasoning. Itssuccessratefallswiththat
+length: onLIBERO,itis21.9%atloweffort(themeanof
+twoevaluationruns)and74.4%atxhigh. Withlessthana
+thirdofthethinking,itkeepslessthanathirdofitssuccess
+(Figure9b). MostofwhatitcandoonLIBEROtherefore
+comesfromreasoningatlengthbeforeeachmove.
+Becausethemodelreasonsatlengthbeforeeverymove,how
+fastitdecodesdetermineshowfastitcanact. WithNVFP4
+)k(dnuorrepsnekoT
+(a)Thinking
+100
+3.23k
+50
+0.86k
+0
+low xhigh
+)%(sseccusOREBIL
+(b)Accuracy
+800 74.4
+400
+21.9
+0
+M5 RTXGB300
+Max 5090
+s/snekoT
+(c)Speed
+747
+221
+52
+Figure9.Reasoningeffortandinferencespeed.(a,b)Thinking
+tokensperroundandsuccessrateonLIBEROoftheLIBERO-
+onlymodelatlowandxhigheff1ort,withBF16weights;thelow-
+effortvaluesarethemeanoftwoevaluationruns. (c)Decoding
+speedononedevice,withNVFP4weightsquantizedwithNVIDIA
+ModelOpt(NVIDIA,2024)andInco’sDFlash2drafterthroughout;
+ourmegakernelontheGPUsandInco’sSplashengineontheM5
+Max.
+weights(Alvarezetal.,2025)andaDFlash2drafter(Inco
+AI,2026a),itdecodes52tokens/sonanM5MaxinInco’s
+Splashengine(IncoAI,2026b). Weoptimizeourmegaker-
+nelwithKDA(NVIDIA,2026b). Withthemegakernel,it
+decodes221tokens/sonasingleRTX5090and747token-
+s/sonasingleGB300(Figure9c). At747tokens/s,around
+of xhigh reasoning takes about 4.3 s and a round at low
+effortabout1.1s,sotheeffortsettingalsotradessuccess
+forspeed. WeuseInco’soriginalDFlash2checkpoint,with
+anaverageacceptancelengthof3.2tokens. Adraftertuned
+specifically for our model may have a longer acceptance
+length,whichwouldmakedecodingfaster. Themodelcan
+thereforerunlocallyonasingleconsumerGPUoralaptop.
+However,NVFP4quantizationreducesourmodel’saccu-
+racyandlengthensitschainofthought,soallevaluations
+useBF16weights.
+5.Limitations
+• Wehavenotbeenabletoscaleupourtraining. Mainly
+becauseoflimitedGPUresources,westoppedaftertrain-
+ingontwoRoboDojotasks,andthetrainingwasstable.
+Training so far also covers only two simulators and a
+smallsetoftasks,anditstartsfroma27Bbasemodel.
+Webelievethatscalingup,bytraininginmorediverse
+simulations and on more diverse tasks and by starting
+fromastrongerfoundationmodel,couldleadtostronger
+robot-useperformance.
+• Wedidnotusesupervisedfine-tuning(SFT),fortworea-
+sons. First,welackedhigh-qualityin-distributiondata
+andwereconcernedthatSFTwouldharmthemodel’s
+generalcapabilities(Shenfeldetal.,2026;Lu&Think-
+ingMachinesLab,2025). Second,wethinkthatrobotics
+data, even when available, should be added at the pre-
+trainingandmid-trainingstagesratherthanusedforSFT
+onamodelthathasalreadybeenpost-trained. Wethere-
+foretrainwithRLalone.
+9
+
+=== PAGE 10 ===
+TrainingReasoningModelsinSimulationtoNativelyUseRealRobots
+• Ourmodelisstillslowatcarryingouttasks,becauseit generalcapabilities. RURLinsimulationthusoffersasim-
+reasonsatlengthbeforeeverymove. Weapplynolength plerecipeforreal-worldrobot-useagentswithsubstantial
+penaltyduringRLandplacenoconstraintonthelength roomforimprovement,andourresultssuggestthatreason-
+ofitschainofthought. Theinferencespeedishigh,at ingallowssuchagentstogeneralizewellbeyondthetasks
+747tokens/sonasingleGB300,butaroundofreasoning theyweretrainedon. Wehopethattheseresultsencourage
+stilltakesabout4.3sonaverage(Figure9),andinafew furtherworkonRURLasacomponentoffoundation-model
+casesthechainofthoughtcanreach32ktokens,sothat post-training.
+asinglemovetakesmorethanhalfaminute. Shortening
+thereasoningwithoutgivingupsuccess,forexampleby
+Acknowledgements
+rewardingshorterchainsofthoughtduringRL,isleftto
+futurework. We thank MIT-IBM Watson AI Lab, Amazon and MIT
+• Ourbasemodel,Qwen3.8-27B,isrelativelysmall,and ScienceHub,MITAIHardwareProgram,NationalScience
+with its limited capabilities it often lacks knowledge Foundation,andSamsungforsupportingthisresearch. We
+about the embodiment it controls, so this information thankNVIDIAfordonatingtheDGXserver.WethankShuo
+hastobeprovidedintheprompt. Asaresult,thetask Yangforhisinsightfuldiscussiononmodeldeployment.
+success rate can depend considerably on whether the
+modelcanformaclearunderstandingoftheembodiment References
+and the environment from the prompt, and the model
+Alvarez,E.,Almog,O.,Chung,E.,Layton,S.,Stosic,D.,
+reachesitsbestperformancewhenthepromptgivesit
+Krashinsky,R.,andAubrey,K. IntroducingNVFP4for
+enough of the information it needs. For harder tasks,
+efficientandaccuratelow-precisioninference. https:
+suchasthoseinFigure7c,ourmodelsucceedsonlyafter
+//developer.nvidia.com/blog/introduc
+wedescribetheembodimentandthetasktoitindetailin
+ing-nvfp4-for-efficient-and-accurat
+theprompt. Itsperformancethereforedependsheavily
+e-low-precision-inference/,2025.
+ontheprompt,butthisalsodemonstrates,tosomeextent,
+itsabilitytofollowdetailedlanguageinstructions.
+Anthropic. Introducing computer use, a new Claude 3.5
+• Ourcurrentmodelisnotyetabletoplanactionchunks Sonnet,andClaude3.5Haiku. https://www.anth
+reliably,soitoutputstheend-effector’snextpose;inverse ropic.com/news/3-5-models-and-compute
+kinematics and a controller then move the arm to that r-use,2024.
+poseandstopitthere. Accuracythereforedependspartly
+Anthropic. Introducing Claude Fable 5.2 and Claude
+onthecontroller: apoorlyimplementedonecanmove
+Mythos5.2. https://www.anthropic.com/cl
+thearmabruptlyatsomepositionsandmissthetarget
+aude-fable-and-mythos-5-2,2026. November
+pose, and an inefficient one consumes the task’s step
+9,2026.
+budgetandleavesfewermoves, whichmattersmainly
+insimulatedevaluation. Thisdesignalsoincreasesthe
+Bai, H., Zhou, Y., Cemri, M., Pan, J., Suhr, A., Levine,
+numberofroundsataskneeds: sinceeachroundmoves
+S.,andKumar,A. DigiRL:Trainingin-the-wilddevice-
+thearmtoasinglepose,acomplexmotionthatthemodel
+controlagentswithautonomousreinforcementlearning.
+couldotherwisecompleteinoneroundwithoneaction
+InAdvancesinNeuralInformationProcessingSystems
+chunknowhastobesplitintoseveralrounds. Wehope
+(NeurIPS),volume37,2024. doi: 10.52202/079017-039
+futureworkcanimprovethis.
+7.
+Black,K.,Brown,N.,Darpinian,J.,Dhabalia,K.,Driess,
+6.Conclusion
+D., Esmail, A., Equi, M., Finn, C., Fusai, N., Galliker,
+Ageneralreasoningmodelcanlearntouserealrobotsen- M.Y.,etal. π 0.5 : avision-language-actionmodelwith
+tirely in simulation in the same way that frontier models open-world generalization. In Proceedings of The 9th
+learn to use computers. It acts through an interface with ConferenceonRobotLearning,volume305ofProceed-
+camera frames as input and end-effector poses as output ingsofMachineLearningResearch,pp.17–40,2025a.
+andistrainedwithRLonrobottasks. Aftertrainingonly
+Black,K.,Brown,N.,Driess,D.,Esmail,A.,Equi,M.,Finn,
+onLIBEROandRoboDojoinsimulation,ourmodelsuc-
+C.,Fusai,N.,Groom,L.,Hausman,K.,Ichter,B.,etal.
+ceedsin60%ofourtrialsonarealdual-armrobot,whereas
+π : A vision-language-action flow model for general
+the base model succeeds in none. Starting from a base 0
+robotcontrol. InProceedingsofRobotics: Scienceand
+modelthatrarelysucceedsatrobottasks,RURLalsoyields
+Systems,2025b. doi: 10.15607/RSS.2025.XXI.010.
+a model that follows instructions it was never trained on,
+remainsrobustwhenitstrainingtasksareperturbed,trans- Carion,N.,Gustafson,L.,Hu,Y.-T.,Debnath,S.,Hu,R.,
+fers to a new simulator and a new robot, and retains its Suris, D., Ryali, C., Alwala, K. V., Khedr, H., Huang,
+10
+
+=== PAGE 11 ===
+TrainingReasoningModelsinSimulationtoNativelyUseRealRobots
+A.,etal. SAM3: Segmentanythingwithconcepts. In Huang,R.,Zhang,X.,Chen,H.,Li,Y.,Wang,Y.-J.,Lyu,
+InternationalConferenceonLearningRepresentations B., Ye, H., Hong, C., Wang, Y., Su, C., et al. Scal-
+(ICLR),2026. ingonlineexplorationforrobotagents. arXivpreprint
+arXiv:2610.22496,2026.
+Chen, T., Xu, B., Zhang, C., and Guestrin, C. Training
+deep nets with sublinear memory cost. arXiv preprint IncoAI. DFlash2: Keepdraftingparallel. https://in
+arXiv:1604.06174,2016. co.ai/blog/dflash2/,2026a.
+Chen,T.,Chen,Y.,Li,Z.,Tang,J.,Su,K.,Lu,H.,Wan,W.,
+Inco AI. Splash: A local engine built around the model.
+Chen,B.,Liu,S.,Yan,H.,etal. RoboDojo: Aunified
+https://inco.ai/blog/splash/,2026b.
+sim-and-real benchmark for comprehensive evaluation
+ofgeneralistrobotmanipulationpolicies. arXivpreprint Isola,P. Robot-useagents. https://web.mit.edu/
+arXiv:2607.04434,2026. phillipi/www/writing/robot-use-agents.
+html,2026.
+Chu, T., Zhai, Y., Yang, J., Tong, S., Xie, S., Schuur-
+mans,D.,Le,Q.V.,Levine,S.,andMa,Y. SFTmemo-
+Jacobs, S. A., Tanaka, M., Zhang, C., Zhang, M., Am-
+rizes,RLgeneralizes: Acomparativestudyoffoundation
+inabadi, R. Y., Song, S. L., Rajbhandari, S., and He,
+modelpost-training. InProceedingsofthe42ndInterna-
+Y. System optimizations for enabling training of ex-
+tionalConferenceonMachineLearning,volume267of
+tremelongsequenceTransformermodels. InProceed-
+ProceedingsofMachineLearningResearch,pp.10818–
+ingsofthe43rdACMSymposiumonPrinciplesofDis-
+10838,2025.
+tributed Computing (PODC), pp. 121–130, 2024. doi:
+10.1145/3662158.3662806.
+Chu, Z., Barr, E. T., Le Goues, C., O’Hearn, P., Har-
+man, M., Sarro, F., and Ye, H. OpenRUA: Robot-use
+Jain, N., Han, K., Gu, A., Li, W.-D., Yan, F., Zhang, T.,
+agentsarezero-shotvisuomotorpolicies. arXivpreprint
+Wang,S.,Solar-Lezama,A.,Sen,K.,andStoica,I. Live-
+arXiv:2610.02459,2026.
+CodeBench: Holisticandcontaminationfreeevaluation
+Fan, Y., He, X., Jiang, Y., Wu, D., Wang, J., and Yue, X. oflargelanguagemodelsforcode. InInternationalCon-
+CaPtain:Apipelineforpost-trainingcode-as-policyrobot ferenceonLearningRepresentations(ICLR),2025.
+agents. arXivpreprintarXiv:2610.40799,2026.
+Khazatsky,A.,Pertsch,K.,Nair,S.,Balakrishna,A.,Dasari,
+Fang,Y.,Feng,Y.,Jing,D.,Liu,J.,Yang,Y.,Wei,Z.,Szafir, S.,Karamcheti,S.,Nasiriany,S.,Srirama,M.K.,Chen,
+D.,andDing,M. Whenvisionoverrideslanguage: Eval- L.Y.,Ellis,K.,etal. DROID:Alarge-scalein-the-wild
+uating and mitigating counterfactual failures in VLAs. robotmanipulationdataset. InProceedingsofRobotics:
+arXivpreprintarXiv:2602.17659,2026. ScienceandSystems,2024. doi: 10.15607/RSS.2024.XX
+.120.
+Fei, S., Wang, S., Shi, J., Dai, Z., Cai, J., Qian, P., Ji, L.,
+He,X.,Zhang,S.,Fei,Z.,Fu,J.,Gong,J.,andQiu,X.
+Kim, C., Kim, M., Kang, M., Kim, H., and Jung, D.
+LIBERO-Plus: Aprogressiverobustnessbenchmarkfor
+LIBERO-Para: Adiagnosticbenchmarkandmetricsfor
+visual-language-action models. In Proceedings of the
+paraphraserobustnessinVLAmodels. InProceedings
+IEEE/CVFConferenceonComputerVisionandPattern
+ofthe2026ConferenceonEmpiricalMethodsinNatural
+Recognition(CVPR),pp.38574–38583,2026.
+LanguageProcessing(EMNLP),pp.2378–2414,2026.
+doi: 10.18653/2026.emnlp-main.101.
+GeminiRoboticsTeam,Abeyruwan,S.,Ainslie,J.,Alayrac,
+J.-B., Arenas, M. G., Armstrong, T., Balakrishna, A.,
+Kim,M.J.,Pertsch,K.,Karamcheti,S.,Xiao,T.,Balakr-
+Baruch, R., Bauza, M., Blokzijl, M., et al. Gemini
+ishna, A., Nair, S., Rafailov, R., Foster, E., Sanketi, P.,
+Robotics: Bringing AI into the physical world. arXiv
+Vuong, Q., et al. OpenVLA: An open-source vision-
+preprintarXiv:2503.20020,2025.
+language-actionmodel. InProceedingsofThe8thCon-
+Guo,D.,Yang,D.,Zhang,H.,Song,J.,Wang,P.,Zhu,Q., ferenceonRobotLearning,volume270ofProceedings
+Xu, R., Zhang, R., Ma, S., Bi, X., etal. DeepSeek-R1 ofMachineLearningResearch,pp.2679–2713,2025.
+incentivizesreasoninginLLMsthroughreinforcement
+Kwon, W., Li, Z., Zhuang, S., Sheng, Y., Zheng, L., Yu,
+learning. Nature,645(8081):633–638,2025. doi: 10.103
+C. H., Gonzalez, J. E., Zhang, H., and Stoica, I. Ef-
+8/s41586-025-09422-z.
+ficient memory management for large language model
+Hou,Y.andZhao,L. LangGap: Diagnosingandclosingthe servingwithPagedAttention. InProceedingsofthe29th
+languagegapin vision-language-actionmodels. arXiv SymposiumonOperatingSystemsPrinciples(SOSP),pp.
+preprintarXiv:2603.00592,2026. 611–626,2023. doi: 10.1145/3600006.3613165.
+11
+
+=== PAGE 12 ===
+TrainingReasoningModelsinSimulationtoNativelyUseRealRobots
+Leet,C.,Menon,A.,Machcha,S.,Koenig,S.,Chan,T.K., ModelScopeTeam. EvalScope: Evaluationframeworkfor
+andChooi,J. TheBitterLessoncomestorobotics. arXiv largemodels. https://github.com/modelscop
+preprintarXiv:2610.25287,2026. e/evalscope,2024.
+Liu, B., Zhu, Y., Gao, C., Feng, Y., Liu, Q., Zhu, Y., and NVIDIA. NVIDIAModelOptimizer. https://gith
+Stone, P. LIBERO:Benchmarkingknowledgetransfer ub.com/NVIDIA/Model-Optimizer,2024.
+for lifelong robot learning. In Advances in Neural In-
+formationProcessingSystems(NeurIPS),Datasetsand NVIDIA.Cosmos3:Omnimodalworldmodelsforphysical
+BenchmarksTrack,volume36,2023. doi: 10.52202/075 AI. arXivpreprintarXiv:2606.02800,2026a.
+280-1939.
+NVIDIA. KDA:KernelDesignAgents. https://gith
+Liu,F.,Shen,Y.,Cheng,A.,Mi,W.,Tang,C.,Liu,C.,Xi- ub.com/NVlabs/kda,2026b.
+ang,Y.,Li,T.,Li,Y.-L.,andTang,Y. RoboICL:Embod-
+NVIDIA. RoboLableaderboard. https://research
+iedin-contextlearningwithGPT-6Astra. arXivpreprint
+.nvidia.com/labs/srl/projects/robola
+arXiv:2609.34261,2026a.
+b/leaderboard.html,2026c. AccessedNovember
+Liu,J.,Gao,F.,Wei,B.,Chen,X.,Liao,Q.,Wu,Y.,Yu,C., 9,2026.
+andWang,Y. WhatcanRLbringtoVLAgeneralization?
+NVIDIAGEARTeam. GR00TN1.6: Animprovedopen
+Anempiricalstudy. InAdvancesinNeuralInformation
+foundationmodelforgeneralisthumanoidrobots. http
+ProcessingSystems(NeurIPS),volume38,2025a.
+s://research.nvidia.com/labs/gear/gr
+Liu, X., Xu, B., Bao, W., Li, M., Bao, W., Chen, 00t-n1_6/,2025.
+C., and Shang, Y. AgenticRoboRL: Bringing coding-
+OpenAI. Computer-UsingAgent. https://openai.c
+agent post-training to agentic robotics. arXiv preprint
+om/index/computer-using-agent/,2025a.
+arXiv:2610.28589,2026b.
+OpenAI. Operatorsystemcard. https://cdn.open
+Liu, Y., Cheng, Y., Yao, J., An, Y., Chen, X., Feng, S.,
+ai.com/operator_system_card.pdf, 2025b.
+Huang, Y., Shen, S., Zhang, R., Du, K., and Jiang, J.
+January23,2025.
+LMCache: An efficient KV cache layer for enterprise-
+scaleLLMinference. arXivpreprintarXiv:2510.09665,
+OpenAI. IntroducingGPT-6.1Sol. https://openai
+2025b.
+.com/index/introducing-gpt-6-1-sol/,
+2026a.
+Loshchilov,I.andHutter,F. Decoupledweightdecayreg-
+ularization. In International Conference on Learning
+OpenAI. GPT-6Astra: Anewgenerationofintelligence.
+Representations(ICLR),2019.
+https://openai.com/index/gpt-6-astra/,
+Lu,K.andThinkingMachinesLab. On-policydistillation. 2026b.
+https://thinkingmachines.ai/blog/on-p
+Physical Intelligence. openpi. https://github.c
+olicy-distillation/,2025.
+om/Physical-Intelligence/openpi, 2025.
+Lu, R., Wu, Y., Kou, E., Lin, H., Fu, L., Xiao, W., Man- LIBEROresultsintheREADMEofitsLIBEROexample,
+dlekar,A.,Xu,Y.,Shi,G.,Goldberg,K.,etal. ASPIRE: September8,2025.
+Agentic /Skills discovery for robotics. arXiv preprint
+Pikus,B.,Saunders,D.,Mironenco,M.,Mohammadi,S.,
+arXiv:2607.00272,2026.
+Mathew, M., Zhu, S., Makkar, D., Huang, X., Li, Q.,
+MAA. American Invitational Mathematics Examination Narasimhaswamy, S., Cen, S., Xu, D., Buch, S., and
+(AIME). https://maa.org/maa-invitationa Neff,T. Pretrainingknowswhat,simulationteacheshow:
+l-competitions/,2026. Compositionalgeneralizationforagenticrobotics. arXiv
+preprintarXiv:2610.35817,2026.
+Marek, M. and Ryabinin, M. Score centering stabi-
+lizesoff-policyreinforcementlearning. arXivpreprint Pyatkin, V., Malik, S., Graf, V., Ivison, H., Huang, S.,
+arXiv:2609.20807,2026. Dasigi,P.,Lambert,N.,andHajishirzi,H. Generalizing
+verifiableinstructionfollowing. InAdvancesinNeural
+Mittal,M.,Roth,P.,Tigue,J.,Richard,A.,Zhang,O.,Du,
+InformationProcessingSystems(NeurIPS),Datasetsand
+P., Serrano-Mun˜oz, A., Yao, X., Zurbru¨gg, R., Rudin,
+BenchmarksTrack,volume38,2025.
+N., et al. Isaac Lab: A GPU-accelerated simulation
+frameworkformulti-modalrobotlearning.arXivpreprint Qi,Z.,Liu,X.,Iong,I.L.,Lai,H.,Sun,X.,Sun,J.,Yang,
+arXiv:2511.04831,2025. X., Yang, Y., Yao, S., Xu, W., Tang, J., and Dong, Y.
+12
+
+=== PAGE 13 ===
+TrainingReasoningModelsinSimulationtoNativelyUseRealRobots
+WebRL:TrainingLLMwebagentsviaself-evolvingon- Wang, H., Zou, H., Song, H., Feng, J., Fang, J., Lu, J.,
+linecurriculumreinforcementlearning. InInternational Liu,L.,Luo,Q.,Liang,S.,Huang,S.,etal. UI-TARS-2
+ConferenceonLearningRepresentations(ICLR),2025. technicalreport: AdvancingGUIagentwithmulti-turn
+reinforcementlearning.arXivpreprintarXiv:2509.02544,
+Qin, Y., Ye, Y., Fang, J., Wang, H., Liang, S., Tian, S.,
+2025.
+Zhang, J., Li, J., Li, Y., Huang, S., et al. UI-TARS:
+PioneeringautomatedGUIinteractionwithnativeagents. Williams,R.J. Simplestatisticalgradient-followingalgo-
+arXivpreprintarXiv:2501.12326,2025. rithmsforconnectionistreinforcementlearning. Machine
+Learning,8(3–4):229–256,1992. doi: 10.1007/BF0099
+QwenTeam. Qwen3.8-27B. https://huggingface.
+2696.
+co/Qwen/Qwen3.8-27B,2026.
+xAI. Grok-1.5Visionpreview. https://x.ai/news/
+Rein,D.,Hou,B.L.,Stickland,A.C.,Petty,J.,Pang,R.Y.,
+grok-1.5v,2024.
+Dirani, J., Michael, J., and Bowman, S. R. GPQA: A
+graduate-levelGoogle-proofQ&Abenchmark. InFirst Xie, T., Zhang, D., Chen, J., Li, X., Zhao, S., Cao, R.,
+ConferenceonLanguageModeling(COLM),2024. Hua,T.J.,Cheng,Z.,Shin,D.,Lei,F.,etal. OSWorld:
+Benchmarkingmultimodalagentsforopen-endedtasks
+RoboDojoTeam. RoboDojosimleaderboard,agenttrack.
+inrealcomputerenvironments. InAdvancesinNeural
+https://robodojo-benchmark.com/leade
+InformationProcessingSystems(NeurIPS),volume37,
+rboard,2026. Agent-trackentriesaddedSeptember16
+2024. doi: 10.52202/079017-1650.
+toOctober30,2026;accessedNovember8,2026.
+Yan,G.,Liu,J.,Fan,Y.,Cai,L.,Liao,M.,Zhang,J.,and
+Schulman, J., Wolski, F., Dhariwal, P., Radford, A., and
+Fox,D. Flex-π: Amulti-streamworld-actionmodelwith
+Klimov, O. Proximal policy optimization algorithms.
+compute flexibility. arXiv preprint arXiv:2608.10860,
+arXivpreprintarXiv:1707.06347,2017.
+2026.
+SenseNova,JointResearchTeam,Cai,Z.,Cao,Z.,Chen,T.,
+Yang, J. X., Khetan, A., and Zhang, S. Astranomy: An
+Chua,H.C.,Dai,L.,Deng,H.,Deng,H.,Diao,H.,etal.
+empirical study of GPT-6 Astra as a native robot pol-
+HasGPT-6-Astraachievedembodiedintelligence? arXiv
+icy. https://research.nvidia.com/labs
+preprintarXiv:2610.22471,2026.
+/srl/projects/astranomy/, 2026a. NVIDIA
+Shah,J.,Bikshandi,G.,Zhang,Y.,Thakkar,V.,Ramani,P., SeattleRoboticsLabtechnicalreport(CoRL2026LBR),
+andDao,T. FlashAttention-3: Fastandaccurateatten- October14,2026.
+tionwithasynchronyandlow-precision. arXivpreprint
+arXiv:2407.08608,2024. Yang, X., Dagli, R., Zook, A., Hadfield, H., Goyal, A.,
+Birchfield,S.,Ramos,F.,andTremblay,J. RoboLab: A
+Shao,Z.,Wang,P.,Zhu,Q.,Xu,R.,Song,J.,Bi,X.,Zhang, high-fidelitysimulationbenchmarkforanalysisoftask
+H.,Zhang,M.,Li,Y.K.,Wu,Y.,andGuo,D. DeepSeek- generalistpolicies. InProceedingsofRobotics: Science
+Math: Pushingthelimitsofmathematicalreasoningin andSystems,2026b. doi: 10.15607/RSS.2026.XXII.096.
+openlanguagemodels. arXivpreprintarXiv:2402.03300,
+2024. Yang, Y., Chen, S., Gao, J., and Zhang, H. ORA: Open
+Robot-UseAgents. https://haoailab.com/blo
+Shenfeld,I.,Pari,J.,andAgrawal,P. RL’sRazor: Whyon- gs/ora/,2026c.
+linereinforcementlearningforgetsless. InInternational
+ConferenceonLearningRepresentations(ICLR),2026. Ye, S., Ge, Y., Zheng, K., Gao, S., Yu, S., Kurian, G.,
+Indupuru,S.,Tan,Y.L.,Zhu,C.,Xiang,J.,etal. World
+Sheng,G.,Zhang,C.,Ye,Z.,Wu,X.,Zhang,W.,Zhang,
+action models are zero-shot policies. arXiv preprint
+R.,Peng,Y.,Lin,H.,andWu,C. HybridFlow: Aflexible
+arXiv:2602.15922,2026.
+and efficient RLHF framework. In Proceedings of the
+Twentieth European Conference on Computer Systems Yu, Q., Zhang, Z., Zhu, R., Yuan, Y., Zuo, X., Yue, Y.,
+(EuroSys),pp.1279–1297,2025. doi: 10.1145/3689031. Dai, W., Fan, T., Liu, G., Liu, J., et al. DAPO: An
+3696075. open-sourceLLMreinforcementlearningsystematscale.
+InAdvancesinNeuralInformationProcessingSystems
+Si,R.,Bi,J.,Yang,S.,Ni,R.,Huang,W.,Wang,Q.,Jiang,
+(NeurIPS),volume38,2025.
+S.,Zhang,Y.,Ruan,F.,Zhang,K.,Wang,D.,Li,X.,Feng,
+H.,Dong,Z.,andZhou,D. Fewertokens,betteraction: Yuan,J.,Zuo,Y.,Huang,X.,Zhang,W.,Park,K.,Yang,J.,
+GPT-6Astrarobotagentswith14%highersuccessrate Zhang,T.,Chen,R.,Ouyang,Y.,He,B.,etal. Democ-
+but65%fewertokens. arXivpreprintarXiv:2610.01939, ratizingrobot-useagents: Aunifiedharnesswithopen
+2026. models. arXivpreprintarXiv:2611.01560,2026.
+13
+
+=== PAGE 14 ===
+TrainingReasoningModelsinSimulationtoNativelyUseRealRobots
+Yue,X.,Ni,Y.,Zhang,K.,Zheng,T.,Liu,R.,Zhang,G., to robotic control. In Proceedings of The 7th Confer-
+Stevens,S.,Jiang,D.,Ren,W.,Sun,Y.,etal. MMMU:A enceonRobotLearning,volume229ofProceedingsof
+massivemulti-disciplinemultimodalunderstandingand MachineLearningResearch,pp.2165–2183,2023.
+reasoning benchmark for expert AGI. In Proceedings
+of the IEEE/CVF Conference on Computer Vision and
+PatternRecognition(CVPR),pp.9556–9567,2024.
+Yue,X.,Zheng,T.,Ni,Y.,Wang,Y.,Zhang,K.,Tong,S.,
+Sun,Y.,Yu,B.,Zhang,G.,Sun,H.,Su,Y.,Chen,W.,and
+Neubig,G. MMMU-Pro: Amorerobustmulti-discipline
+multimodalunderstandingbenchmark. InProceedingsof
+the63rdAnnualMeetingoftheAssociationforComputa-
+tionalLinguistics(Volume1: LongPapers),pp.15134–
+15186,2025. doi: 10.18653/v1/2025.acl-long.736.
+Zadouri, T., Hoehnerbach, M., Shah,J., Liu, T., Thakkar,
+V.,andDao,T. FlashAttention-4: Algorithmandkernel
+pipelining co-design for asymmetric hardware scaling.
+arXivpreprintarXiv:2603.05451,2026.
+Zhang,N.,Zhu,B.,Zhou,S.,andChen,J. Restoringlin-
+guisticgroundinginVLAmodelsviatrain-freeattention
+recalibration. arXivpreprintarXiv:2603.06001,2026a.
+Zhang, W., Wang, K., Ouyang, Y., Huang, X., Li, L., Su,
+K.,Jin,W.,Chai,W.,Liang,H.,Dou,Z.,Chen,Y.,and
+Chen,T. Anunexpectedrobotpolicy: Earlyevaluations
+ofGPT-6AstraonRoboDojoandbeyond. arXivpreprint
+arXiv:2609.24170,2026b.
+Zhang,Y.,Zhang,H.,Gao,F.,Li,X.,Liu,Z.,Nie,Y.,Zhu,
+C.,Qiu,J.,Yan,Y.,Liu,J.,etal. HarnessVLA:Steering
+frozen VLAs into reliable manipulation primitives via
+memory-guidedagents.arXivpreprintarXiv:2607.08448,
+2026c.
+Zhao,Y.,Gu,A.,Varma,R.,Luo,L.,Huang,C.-C.,Xu,M.,
+Wright, L., Shojanazeri, H., Ott, M., Shleifer, S., et al.
+PyTorchFSDP:Experiencesonscalingfullyshardeddata
+parallel. ProceedingsoftheVLDBEndowment,16(12):
+3848–3860,2023. doi: 10.14778/3611540.3611569.
+Zhou,S.,Xu,F.F.,Zhu,H.,Zhou,X.,Lo,R.,Sridhar,A.,
+Cheng, X., Ou, T., Bisk, Y., Fried, D., Alon, U., and
+Neubig,G. WebArena: Arealisticwebenvironmentfor
+buildingautonomousagents. InInternationalConference
+onLearningRepresentations(ICLR),2024.
+Zhou, X., Xu, Y., Tie, G., Chen, Y., Zhang, G., Chu, D.,
+Zhou,P.,andSun,L. LIBERO-PRO:Towardsrobustand
+fairevaluationofvision-language-actionmodelsbeyond
+memorization. arXivpreprintarXiv:2510.03827,2025.
+Zitkovich, B., Yu, T., Xu, S., Xu, P., Xiao, T., Xia, F.,
+Wu,J.,Wohlhart,P.,Welker,S.,Wahid,A.,etal. RT-2:
+Vision-language-actionmodelstransferwebknowledge
+14
+
+=== PAGE 15 ===
+TrainingReasoningModelsinSimulationtoNativelyUseRealRobots
+A.Trainingdetails
+Table1liststhetrainingsetup. TrainingrunsonLIBERO(Liuetal.,2023)for225stepsandthenontwoRoboDojo(Chen
+etal.,2026)tasksfor115steps(Section4);Section3.2describestheRLalgorithmandthetraininginfrastructure. During
+training,theframeworkexecutestheJSONobjectofanactionasatoolcalltothesimulator,andtheresultofthecallisthe
+nextobservation. Thecontrollerthatexecutesanactionisspecifictoeachrobot: itdrivesLIBERO’soperational-space
+controllerontheFrankaandfollowsCartesianwaypointswithinversekinematicsonRoboDojo’sARX.Thereasoning
+effortisxhighineveryrollout. Earlierroundsremaininthecontext,andanepisodeendswhenthesimulatorreportssuccess,
+whenthesteplimitorthetokenbudgetofthecontextisreached,orwhenaresponsecontainsnovalidaction.
+Table1.Trainingsetup.
+Setting Value
+Basemodel Qwen3.8-27B(QwenTeam,2026)
+RLalgorithm GRPO(Shaoetal.,2024)withDAPO’sgroupfilter(Yuetal.,2025)andscorecentering(Marek&Ryabinin,
+2026);aREINFORCE(Williams,1992)policylossinbypassmode,withoutPPOclipping(Schulmanetal.,
+2017)
+Batch 128groupsof8rolloutsperstep,countedafterthegroupfilter
+Optimization AdamW(Loshchilov&Hutter,2019)withalearningrateof10 − 6andoneupdateperstep;thelossisaveraged
+overthegeneratedtokensofabatch(token-mean),withoutaKLpenaltyoranentropybonus
+Sampling Temperature1.0overthefulldistribution
+Curriculum LIBERO:Goal,SpatialandObjectforsteps1–148;allfoursuitesfromstep149tostep225(theLIBERO-only
+model).RoboDojo:general pickupandalign blocksfor115stepsfromtheLIBERO-onlymodel
+(steps226–340)
+Maxsequencelength 256ktokensonLIBERO,160konRoboDojo
+Reasoningeffort xhighthroughouttraining
+Framework verl(Shengetal.,2025),fullyasynchronous
+Rollout verl+LMCache(Liuetal.,2025b).H100:tensorparallelism4;64rolloutsperengineata160kcapand32at
+a256kcap;95%+prefix-cachehits.GB300:tensorparallelism2,withoutLMCache
+Training H100: FSDP (Zhao et al., 2023) over 8 GPUs with 8-way sequence parallelism (Jacobs et al., 2024)
+(FSDP8×SP8),32,512tokensperGPU,FlashAttention-3(Shahetal.,2024),activationoffloading.GB300:
+FSDP4×SP4,69,632tokensperGPU,FlashAttention-4(Zadourietal.,2026).Gradientcheckpointing(Chen
+etal.,2016)throughout;oneFSDPgrouppernode,InfiniBandbetweennodes
+Simulators LIBERO:renderedonCPUontherolloutnodes.RoboDojo:Isaac(Mittaletal.,2025)containersonseparate
+GPUnodes
+Infrastructure. Ourtraininginfrastructure,PEAR(aPost-trainingEngineforAgenticRobotics),isbuiltonverl(Sheng
+etal.,2025)andLMCache(Liuetal.,2025b). WetrainourmodelsonH100,H200andGB300GPUsandoptimizePEAR
+foreachofthem. OnH100GPUs,weserverolloutswithtensorparallelism4andtrainthepolicywithFSDP(Zhaoetal.,
+2023)over8GPUscombinedwith8-waysequenceparallelism(Jacobsetal.,2024)(FSDP8×SP8),sothateachGPU
+holds32,512tokens. OnGB300GPUs,weserverolloutswithtensorparallelism2andtrainthepolicywithFSDP4×SP4,
+with69,632tokensperGPU.EachnodeformsoneFSDPgroup,andnodescommunicateoverInfiniBand. Tofitsuchlong
+sequencesinmemory,weusegradientcheckpointing(Chenetal.,2016)throughout. OnH100GPUs,wealsooffload
+activationsanduseFlashAttention-3(Shahetal.,2024),andonGB300GPUsweuseFlashAttention-4(Zadourietal.,2026).
+EachRLstepuses128groupsof8rollouts. LIBEROisrenderedontheCPUsoftherolloutnodes,whereasRoboDojoruns
+inIsaac(Mittaletal.,2025)containersonseparateGPUnodes.
+During RL on LIBERO and RoboDojo, an episode contains about 94k tokens on average (1.8k of prompt and 92k of
+response),19.7roundsand39to59images. Episodesbecomeshorterastrainingproceeds,from119ktokensover19.9
+roundsatthestartto82ktokensover18.5roundsattheend. Becauseeachroundextendsthesamecontext,mostofeach
+requestisaprefixthathasalreadybeenprocessed. OnH100nodes,LMCacheoffloadstheKVcacheoftheseprefixes
+toCPUmemory. Wesetthenumberofconcurrentrolloutssothattheprefix-cachehitratestaysatabout95%orabove:
+eachengineruns64rolloutsconcurrentlywhensequencesarecappedat160ktokensand32whentheyarecappedat256k.
+OnGB300nodes,weservewithoutLMCachebecausetheirhostmemoryistoosmalltoserveasanoffloadtier. During
+rollout,PEARgeneratesabout11,000tokens/soneitheranH100nodewith8GPUsoraGB300nodewith4GPUs. Ituses
+speculativedecoding,withthemodel’sownmulti-tokenprediction(MTP)layerasthedrafter,whichstaysfrozenduring
+training. With3drafttokensperstep,theaverageacceptancelengthis2.4. Wetrainedourmodelwithanearlierversionof
+15
+
+=== PAGE 16 ===
+TrainingReasoningModelsinSimulationtoNativelyUseRealRobots
+PEAR,beforeitsupportedMTP,andthetrainingtookabout50,000H100-equivalentGPU-hours. ThecurrentPEARwould
+bringthisdowntoanestimated30,000.
+RLrunsfullyasynchronouslyinverl,sothepolicythatgeneratesarolloutlagsoneortwoversionsbehindthepolicybeing
+trained. Wecorrectforthismismatchwithscorecentering(Marek&Ryabinin,2026),whichsubtractsfromeachtoken’s
+scorefunctionitsexpectedvalueundertherolloutpolicy’snext-tokendistribution. Weusescorecenteringalone,without
+truncatedimportancesampling.
+B.LIBERObysuiteandeffort
+Table2breaksdowntheLIBEROresultsofFigure3bandFigure9bbysuite,andFigure10ashowsthematmaxeffort.
+Among the vision-language models, the LIBERO-only model has the highest Spatial and Object scores; on Goal and
+LIBERO-Long,itsscoresfallbetweenthoseofthefrontiermodelsatmediumandatmaxeffort,and19%and33%ofits
+episodesonthesetwosuitesendwhenthecontextreachesthe256k-tokenbudget.
+Table2.LIBEROsuccessrate(%)bysuite.Thelow-effortrowisthemeanoftwoevaluationruns.Theπ rowisfromtheopenpi
+0.5
+repository(PhysicalIntelligence,2025).Bold:bestVLMineachcolumn,amongthemaxandxhighrowsandamongthemediumrows.
+Model Effort Spatial Object Goal Long Average
+Vision-languagemodels
+Qwen3.8-27B xhigh 1.2 1.8 2.8 0.4 1.6
+GPT-6.1Sol(OpenAI,2026a) max 78.8 83.4 76.8 65.8 76.2
+GPT-6Astra(OpenAI,2026b) max 82.6 82.2 80.2 77.4 80.6
+GPT-6.1Sol medium 22.8 69.2 58.2 42.2 48.1
+GPT-6Astra medium 26.0 67.0 59.4 44.6 49.3
+Vision-language-actionmodel,supervisedfine-tunedonLIBERO
+π – 98.8 98.2 98.0 92.4 96.9
+0.5
+Thiswork
+Ours(LIBEROonly) xhigh 85.8 97.0 61.4 53.2 74.4
+Ours(LIBEROonly) low 30.4 35.9 18.9 2.5 21.9
+100
+50
+0
+Spatial Object Goal Long
+)%(sseccuS
+(a)LIBERObysuite (b)LIBERO-Probyperturbation (c)LIBERO-Plusbyperturbation
+Sol,max Astra,max Ours(LIBEROonly) π0.5 Ours(LIBEROonly)
+100 LIBERO74.4
+Background 70.8
+Lighting 69.8
+Language 68.4
+50 Camera 67.5
+Layout 65.4
+Noise 60.0
+0.75 Initialstate 37.9
+0
+task position wording object 0 50 100
+Figure10. LIBERObysuite,andLIBERO-ProandLIBERO-Plusbyperturbation. (a)Successrate(%)onLIBERObysuite,
+againstthefrontierVLMsatmaxeffort(Table2).(b)Successrate(%)onLIBERO-Probyperturbationtype:anunseentaskinatraining
+scene,swappedobjectpositions,arewordedinstructionandrestyled1objects(Table3).(c)TheLIBERO-onlymodelonLIBERO-Plusby
+perturbationdimension(10,030episodes);thedashedlinemarksitssuccessrateonLIBERO.
+16
+
+=== PAGE 17 ===
+TrainingReasoningModelsinSimulationtoNativelyUseRealRobots
+C.Robustnessbyperturbationandbysuite
+Table3reportsLIBERO-Pro(Zhouetal.,2025)resultsbyperturbationtype,onwhichFigure4bandcandFigure10bare
+based. Table4reportsthesuccessrateoftheLIBERO-onlymodelbysuiteonLIBEROandthetwoperturbedsets. On
+LIBERO-Plus(Feietal.,2026)(Figure10c),theLIBERO-onlymodelismostsensitivetotherobot’sinitialstate,which
+costsit36.5points.
+Table3.LIBERO-Prosuccessrate(%)byperturbationtype,bothpoliciestrainedonLIBERO;2,000episodespertypeforourmodel.
+Theπ rowaveragestheper-suiteresultsofZhouetal.(2025,Tables2–5ofthefirstarXivversion)overthefoursuites.Bold:bestin
+0.5
+eachcolumn.Task:thesamescenewithadifferenttask.Position:theobjects’positionsswapped.Semantic:theinstructionreworded.
+Object:theobjectsrestyled.Mean:overthefourtypes.
+Model Task Position Semantic Object Mean
+π ,supervisedfine-tunedonLIBERO 0.75 20.8 95.8 96.0 53.3
+0.5
+Ours(LIBEROonly),xhigheffort 57.4 57.5 73.3 60.2 62.1
+Table4. TheLIBERO-onlymodelbysuite,onLIBEROandonthetwoperturbedsets(successrate,%);perturbationsreduce
+everysuite’ssuccessrateby7–15points. LIBERO-Pro’snumbersincludeitsunperturbedtasks(64.5onaverage;62.1overthefour
+perturbationsalone).LIBERO-ProresultsbyperturbationtypeareinTable3,andLIBERO-Plusresultsbyperturbationdimensionin
+Figure10c.
+Suite LIBERO LIBERO-Plus LIBERO-Pro
+Spatial 85.8 75.7 78.9
+Object 97.0 82.7 86.4
+Goal 61.4 46.8 48.7
+Long 53.2 44.5 43.8
+D.RoboLab-120bytaskdifficulty
+Table5breaksdowntheRoboLab-120(Yangetal.,2026b)resultsofSection4.3bytaskdifficultyandaddsRoboLab’s
+Score,whichgivespartialcreditforthesubtasksthatapolicycompletes. AmongthepoliciesinTable5,thefinalmodel
+achievesthehighestsuccessrateonsimpleandmoderatetasks. Oncomplextasks,Cosmos3-Nano-Policy(NVIDIA,2026a)
+leadswith25.3%,whereasthefinalmodelreaches13.2%. TheLIBERO-onlymodelimprovesoverthebasemodelmainly
+onsimpleandmoderatetasks(from5.2%to28.6%andfrom7.7%to19.5%).
+Table5.RoboLab-120bytaskdifficulty.Successrate(%)onall120tasksandbydifficulty(64simple,39moderateand17complex
+tasks,tenepisodeseach),andScore,RoboLab’sgradedmeasureofprogressthroughatask’ssubtasks,whereasuccessscores100.The
+finalmodelistrainedwithRLonLIBEROandRoboDojo,anditsvaluesarethemeanoftwoevaluationruns(2,400episodes).Other
+policies:theRoboLableaderboard(NVIDIA,2026c,dataof29October2026).Bold:bestineachcolumn.
+Model All Simple Moderate Complex Score
+Ourbasemodel
+Qwen3.8-27B 5.4 5.2 7.7 1.2 12.1
+Generalistrobotpolicies
+Cosmos3-Nano-Policy(NVIDIA,2026a) 36.8 40.6 35.4 25.3 51.9
+π (Blacketal.,2025a) 28.0 29.7 31.5 13.5 43.4
+0.5
+DreamZero(Yeetal.,2026) 25.7 26.1 30.0 14.1 39.8
+GR00TN1.6(NVIDIAGEARTeam,2025) 7.2 8.8 7.9 0.0 17.1
+Thiswork
+Ours(LIBEROonly) 22.1 28.6 19.5 3.5 35.0
+Ours 37.3 44.6 35.8 13.2 51.3
+17
+
+=== PAGE 18 ===
+TrainingReasoningModelsinSimulationtoNativelyUseRealRobots
+E.ThefullRoboDojobenchmark
+Figure 11 shows the average success rate on the full RoboDojo simulation benchmark (Chen et al., 2026), of which
+Section4.4reportstwotasks. Thebenchmarkhas42tasksinfivecapabilitydimensions: Generalization,Memory,Long-
+Horizon, Precision and Open. Its 12 Generalization tasks are evaluated in a standard and a randomized setting, which
+gives 54 task settings, and we run 10 episodes of each, 540 episodes in total. We follow RoboDojo’s official scoring
+rule: thesuccessratemeasuresbinarytaskcompletion,thesuccessrateofadimensionisthemeanoveritstasks,andthe
+overallsuccessrateisthemeanofthefivedimensionsratherthanofalltasks. TheleaderboardentriesofGPT-5.5and
+DeepSeek-Flasharescoredwiththesamerule,sotheirresultscanbecomparedwithours.
+Thebasemodelsucceedsin1ofthe540episodes,onstack blocks random. Thefinalmodelsucceedsin21episodes:
+8 of 10 on general pickup and 7 of 10 on align blocks, the two tasks used in training, and 3 of 10 on each of
+match and pick from conveyorandsolve equation.
+AlargepartofthefailuresisduetothelengthofRoboDojo’stasks. Thecontextwindowofourmodelis256ktokens,and
+370ofthefinalmodel’s540episodes(68.5%)endinfailurebecausethiswindowisexhausted. Webelievethatastronger
+foundationmodelwithalongercontextwindow,trainedwithRURL,oraharnessthatmanagesthecontextcouldreach
+highersuccessrates.
+6
+4
+2
+0
+Base GPT-5.5 DeepSeek- Ours
+Flash
+)%(sseccuS
+RoboDojo(54tasks)
+5.50
+1.92
+0.88
+0.08
+Figure11.AveragesuccessrateonthefullRoboDojobenchmark.AllfourmodelsarescoredwithRoboDojo’sofficialrule,themean
+successrateofitsfivecapabilitydimensions.Thebasemodelandthefinalmodelareevaluatedwith10episodespertasksetting.GPT-5.5
+andDeepSeek-Flashareentriesoftheleaderboard(RoboDojoTeam1,2026)fromtheRoboDojoteam’sevaluationoflanguagemodelsas
+policies(Zhangetal.,2026b),with50and10episodespertask.
+F.Generalbenchmarks
+Table6liststhenumbersbehindFigure8,togetherwiththecategoryofeachbenchmarkanditsnumberofquestionsand
+samplesperquestion.
+Table 6. General benchmarks. The final model and the base model on the same questions, with paired 95% intervals and the
+number of questions (and samples per question). The intervals are from a paired bootstrap over questions with 2,000 resamples.
+evalscope(ModelScopeTeam,2024)1.13.0,vLLM(Kwonetal.,2023)inBF16,thinking-modesampling(temperature1.0,top-p0.95,
+top-k20).Changesandmeansarecomputedbeforerounding.Nine-benchmarkmeans:81.64forthebasemodeland81.49forthefinal
+model.Forreference,theLIBERO-onlymodelaverages81.31.
+Benchmark Category Questions Base Ours Change 95%CI
+AIME2026 math 30×16 98.3 98.5 +0.2 [−1.7,+2.9]
+GPQADiamond science 198×8 89.6 89.7 +0.1 [−1.0,+1.2]
+IFBench instructionfollowing 300,promptstrict 73.0 72.7 −0.3 [−4.0,+3.3]
+LiveCodeBenchv6 coding 131×4 88.0 88.4 +0.4 [−2.1,+2.9]
+RealWorldQA visualQA 765 84.1 83.7 −0.4 [−2.4,+1.6]
+ERQA embodiedreasoning 400 68.5 66.5 −2.0 [−6.2,+2.2]
+MMMU(val) multimodal 900 80.7 81.0 +0.3 [−1.3,+2.0]
+MMMU-Prostandard multimodal 1730,10options 77.3 77.6 +0.3 [−1.1,+1.7]
+MMMU-Provision multimodal 1730 75.4 75.4 +0.1 [−1.4,+1.5]
+18
+
+=== PAGE 19 ===
+TrainingReasoningModelsinSimulationtoNativelyUseRealRobots
+G.Real-robottrials
+Table7listseveryreal-robottrialandthecauseofeachfailure. Allthreemodelsusethesameprotocolonthesamerobotat
+xhigheffort,andnoneofthemwastrainedonthisrobotoronanyreal-robotdata. Thefinalmodelwastrainedonthetwo
+correspondingtasksinRoboDojowithadifferentrobot,whereastheLIBERO-onlymodelandthebasemodelwerenot.
+Thefinalmodelsucceedsin18of30trials,theLIBERO-onlymodelin7andthebasemodelinnone. Thesuccessfultrials
+ofthefinalmodeltakebetween7and24rounds,anditsfailedtrialsendafterbetween6and25rounds.
+Failurecauses. Atrialfailswhenitexceeds25roundsor32kreasoningtokensinasingleround(Section4),orwhenthe
+modeldoesnotcompletethetask. Thebasemodelrunsoutofroundsin25ofits30trials,knockstheobjectoverin4and
+finisheswiththeblocksnotalignedin1. The23failuresoftheLIBERO-onlymodelaremorevaried: itrunsoutofrounds
+in10trials,knockstheobjectoverin4,reasonsformorethan32ktokensinasingleroundin4,stopsautomaticallyinan
+unsafeposein2,doesnotfullylifttheobjectin2andpicksupthewrongobjectin1. Thefinalmodelshowsnoneofthese
+lastfourkindsoffailure: inits12failedtrials,itrunsoutofroundsin6,finisheswiththeblocksnotalignedin3andknocks
+theobjectoverin2,andthetennisballrollsawayin1. Nomodelpicksuptheairpump,whichisknockedoverinall6ofits
+trials,orthebrush,withwhich5ofthe6trialsrunoutofrounds.
+Table7.Everyreal-robottrial,allmodelsatxhigheffortonadual-armYAM.Alignblocks:twotrialsineachoffivescenes,which
+differintheinitiallayoutoftheblocksandthesetsquare,allwiththeinstruction“Usethesetsquaretopushthethreeblocksintoa
+straight,alignedrow,thenreleasethesetsquareandresettherobotarm.”Generalpickup:twotrialsperobject,“Pickupthe⟨object⟩by
+10cm.”S:successwithinthebudgetof25rounds;F:failure,followedbyitscause.Rounds:ranoutofrounds;32ktokens:reasonedfor
+morethan32ktokensinasingleround;toppled:knockedtheobjectover;unaligned:finishedwiththeblocksnotaligned;notlifted:did
+notfullylifttheobject;wrongobject:pickedupthewrongobject;rolled:theballrolledaway;unsafe:stoppedautomaticallyinanunsafe
+pose.Rounds:thenumberofrounds,atmost25.Context:tokensusedbythelastoftheserounds,outof260,096.
+Qwen3.8-27B(base) Ours(LIBEROonly) Ours
+Sceneorobject Trial Result Rounds Context Result Rounds Context Result Rounds Context
+Alignblocks
+Scene1 1 F:unaligned 12 40.0k F:unsafe 20 78.2k S 10 54.8k
+2 F:rounds 25 77.7k S 24 57.8k F:unaligned 9 34.5k
+Scene2 1 F:rounds 25 103.4k F:32ktokens 10 99.4k S 14 47.1k
+2 F:rounds 25 60.6k F:rounds 25 106.0k S 8 26.1k
+Scene3 1 F:rounds 25 69.6k F:rounds 25 131.8k S 18 80.0k
+2 F:rounds 25 54.6k F:rounds 25 72.0k F:rounds 25 119.6k
+Scene4 1 F:rounds 25 72.1k F:rounds 25 121.0k F:unaligned 8 44.5k
+2 F:rounds 25 176.4k F:rounds 25 117.2k S 20 72.0k
+Scene5 1 F:rounds 25 66.2k F:rounds 25 136.8k S 13 40.1k
+2 F:rounds 25 141.8k F:rounds 25 98.5k F:unaligned 11 40.7k
+Generalpickup
+Airpump 1 F:toppled 5 17.6k F:toppled 6 22.0k F:toppled 7 28.9k
+2 F:toppled 3 7.4k F:toppled 13 33.4k F:toppled 6 20.6k
+Brush 1 F:rounds 25 66.0k F:unsafe 19 86.4k F:rounds 25 107.5k
+2 F:rounds 25 71.8k F:rounds 25 126.2k F:rounds 25 92.1k
+Dishwashingliquid 1 F:rounds 25 40.0k F:32ktokens 15 79.7k F:rounds 25 108.3k
+2 F:rounds 25 74.8k F:32ktokens 17 131.4k S 13 33.8k
+Stapler 1 F:rounds 25 85.0k F:wrongobject 10 59.7k S 13 52.5k
+2 F:rounds 25 103.1k F:rounds 25 93.4k F:rounds 25 138.8k
+Remotecontrol 1 F:rounds 25 100.0k F:rounds 25 157.9k S 14 48.9k
+2 F:rounds 25 87.7k S 21 76.5k S 7 23.5k
+Rope 1 F:rounds 25 75.4k S 22 135.7k S 9 47.6k
+2 F:rounds 25 38.4k S 7 15.2k S 9 25.6k
+Screw 1 F:rounds 25 46.6k S 13 31.8k S 18 82.3k
+2 F:rounds 25 77.6k S 11 33.4k S 24 132.0k
+Spraycan 1 F:toppled 16 51.9k F:toppled 6 21.1k F:rounds 25 129.4k
+2 F:toppled 15 31.3k F:toppled 8 21.5k S 8 36.8k
+Tennisball 1 F:rounds 25 60.8k F:32ktokens 15 141.1k S 22 91.5k
+2 F:rounds 25 90.3k S 19 69.1k F:rolled 17 81.9k
+Turtleplushtoy 1 F:rounds 25 54.2k F:notlifted 11 33.1k S 15 28.2k
+2 F:rounds 25 67.3k F:notlifted 10 27.3k S 10 23.6k
+Successes 0/30 7/30 18/30
+19
+
+=== PAGE 20 ===
+TrainingReasoningModelsinSimulationtoNativelyUseRealRobots
+H.Prompts
+Thesystempromptconsistsofaprotocolthatisthesameforeveryenvironment,anENVIRONMENTsectionthatisspecific
+tothebenchmark,andthetask. Thetemplateisgivenbelow,where{environment}and{instruction}standfor
+thebenchmark’sENVIRONMENTsectionandthetaskinstructionandallothertextisgiventothemodelasshown.
+You are controlling a robot. Each turn you see the robot's current state and its camera images, and
+you respond with the next action.
+## OBSERVATION
+The robot is made of named parts, and each part has named quantities you can set. Every turn begins
+with the current value of every such quantity, grouped by part, followed by the camera images:
+{"<part>": {"<quantity>": <value>, ...}, ...}
+Lengths are in centimeters and angles in radians; any other quantity is a plain number. Nothing
+beyond these names is given about what each quantity corresponds to.
+## ACTION
+The action changes the listed quantities by these amounts:
+{"<part>": {"<quantity>": <change>, ...}, ...}
+Write the change of every quantity; 0 leaves a quantity as it is.
+## EXECUTION
+The action ends once every target is reached and the robot is at rest. If something keeps a target
+from being reached, the robot stops there and the action ends. Either way, you then receive the next
+observation.
+## RESPONSE FORMAT
+End your response with exactly one fenced json block containing the action, and nothing after it:
+```json
+<action>
+```
+## ENVIRONMENT
+{environment}
+## TASK
+{instruction}
+LIBERO’sENVIRONMENTsectiondescribesitstwocameras.
+− agentview: a fixed camera; the robot's base is at the top of its image, +x points toward the
+bottom of the image and +y toward its left.
+− wrist: a camera on the gripper; with the gripper pointing straight down at yaw 0, +x points toward
+the top of its image and +y toward its right.
+− the episode ends by itself as soon as the task is done: while observations keep coming, the task
+is not done yet.
+20
+
+=== PAGE 21 ===
+TrainingReasoningModelsinSimulationtoNativelyUseRealRobots
+RoboDojo’sENVIRONMENTsectiondescribestheframeofthetwoarms,theorientationofthegrippersandthethree
+cameras. OntherealYAM,thepromptfollowsthesametemplatewiththissection.
+Robot and frame:
+− left_arm and right_arm share one frame. The origin is midway between the two arms' bases, at the
+height they are mounted at; +x points forward, +y to the robot's left, +z up.
+− left_arm works on the +y side, right_arm on the −y side.
+Gripper orientation:
+− Both grippers start pointing forward (roll −1.57, pitch 0, yaw 1.57).
+− To grasp from above, first turn the gripper to point down: from the start, a roll change of +1.57
+points it straight down.
+− Pointing down, yaw turns the gripper about the vertical: at yaw 1.57 its fingers sit on its left
+and right and pinch along y; at yaw 0 they sit in front and behind and pinch along x.
+Cameras:
+− head: fixed above the robot, looking forward and down. Up in the image is +x (farther from the
+robot), left is +y.
+− left_wrist, right_wrist: one on each gripper, looking along its fingers, which show at the left
+and right edges of the image. With the gripper pointing straight down at yaw 1.57, up in the image
+is +x and left is +y.
+Ending:
+− The episode ends by itself as soon as the task is done: while observations keep coming, the task
+is not done yet.
+− Unless the task is to end up holding something, it is done only once both arms are back near the
+values they started with.
+Answer format:
+− Every action lists all four parts with every quantity; write 0 for whatever should not change. For
+example, this action only lowers the right gripper by 5 and closes it:
+```json
+{"left_arm": {"x": 0, "y": 0, "z": 0, "roll": 0, "pitch": 0, "yaw": 0}, "right_arm": {"x": 0, "y":
+0, "z": −5, "roll": 0, "pitch": 0, "yaw": 0}, "left_gripper": {"width": 0}, "right_gripper":
+{"width": −1}}
+```
+RoboLab’sENVIRONMENTsectiondescribestheframeofthearm,thegripperandthetwocameras.
+Robot and frame:
+− The arm's frame has its origin at the robot's base, at the height of the table top: +x points
+forward, +y to the robot's left, +z up.
+− The arm's position is the point between the gripper's finger pads, about 2 above the fingertips.
+Gripper:
+− Pointing straight down is roll 3.14 (or −3.14) and pitch 0; pointing down, yaw turns the gripper
+about the vertical, and at yaw 0 its fingers pinch along y. Yaws 3.14 apart pinch alike, and the
+wrist turns a little less than half a turn either way from yaw 0: of two such yaws, turn to the one
+nearer 0.
+− Open, the fingers are about 8 cm apart. A close lasts until an open: when it left the fingers wide
+apart, closing again changes nothing. Closing also draws the gripper back a little along its axis,
+so the fingers close where they were.
+Cameras:
+− over_shoulder: fixed on the robot's left, looking forward and down across the table; +x points
+toward the upper left of the image and +y toward its left.
+− wrist: on the gripper, behind the fingers and to their right, looking down past them; with the
+gripper pointing down at yaw 0, +x points toward the bottom of the image and +y toward its right,
+and the spot straight below the fingers lies right of the image centre, and above it while the
+gripper is high.
+Ending:
+− The episode ends by itself as soon as the task is done.
+− The task has a time limit, and every action spends some of it.
+21

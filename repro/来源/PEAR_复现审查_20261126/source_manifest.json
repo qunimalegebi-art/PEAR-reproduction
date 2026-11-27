@@ -1,0 +1,401 @@
+{
+  "checked_at": "2026-11-26T23:27:35.312309+08:00",
+  "paper_id": "L68",
+  "paper_version": "2611.18562v2",
+  "current_commit": "31fd1cf2052c6fc989579ee77c8046d47fc0a5eb",
+  "initial_release_commit": "f32aa1f7c2ec9c3f45630cc9f8541b3201e8e087",
+  "sources": [
+    {
+      "file": "PEAR_2611.18562v2.pdf",
+      "url": "https://arxiv.org/pdf/2611.18562v2",
+      "kind": "paper_pdf",
+      "bytes": 2532245,
+      "sha256": "463e52385b88091abfd60d34fc8ad6e1b4af9b147c89053fb1a003e1149babb5"
+    },
+    {
+      "file": "official/3rdparty__verl__UPSTREAM.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/3rdparty/verl/UPSTREAM",
+      "kind": "official_source_snapshot",
+      "bytes": 293,
+      "sha256": "32178af7e181a86428c6ece0ef1517f738a60cb3a1a4bf707ff16ad56a60cd64"
+    },
+    {
+      "file": "official/docs__getting_started__installation.md.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/docs/getting_started/installation.md",
+      "kind": "official_source_snapshot",
+      "bytes": 3825,
+      "sha256": "f3473e240c0e60337ebcc11c581870065d3de12361ec3e80160b9a7e31e10dc2"
+    },
+    {
+      "file": "official/docs__getting_started__quickstart.md.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/docs/getting_started/quickstart.md",
+      "kind": "official_source_snapshot",
+      "bytes": 3210,
+      "sha256": "3c7166dcfb7c78b8cb715db5f164ca8ce307144f383021862b4f0d5da07a239d"
+    },
+    {
+      "file": "official/examples__eval__eval_libero.sh.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/examples/eval/eval_libero.sh",
+      "kind": "official_source_snapshot",
+      "bytes": 6678,
+      "sha256": "6822bb3d07000882c8cde823dac94ec4914cb0826c9c7bb834e4353975c6de6a"
+    },
+    {
+      "file": "official/examples__eval__eval_robolab.sh.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/examples/eval/eval_robolab.sh",
+      "kind": "official_source_snapshot",
+      "bytes": 7125,
+      "sha256": "77010f495c9022a7aa5efc539fc84a695891d1f6e9e9dfd0be0a39ddaf108e4c"
+    },
+    {
+      "file": "official/examples__eval__README.md.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/examples/eval/README.md",
+      "kind": "official_source_snapshot",
+      "bytes": 2566,
+      "sha256": "4f9465d5bc011f4761a6004fe10d2f963aaa941a5ec2b7827d8f14af3a238d8b"
+    },
+    {
+      "file": "official/examples__models__qwen3_8_27b_pear__deploy__README.md.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/examples/models/qwen3_8_27b_pear/deploy/README.md",
+      "kind": "official_source_snapshot",
+      "bytes": 7996,
+      "sha256": "27ac81986a40d56831cece2d9f3eb3a1bf21c7d07e374ed632118e919755719a"
+    },
+    {
+      "file": "official/examples__models__qwen3_8_27b_pear__qwen3_8_27b.sh.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/examples/models/qwen3_8_27b_pear/qwen3_8_27b.sh",
+      "kind": "official_source_snapshot",
+      "bytes": 7590,
+      "sha256": "4af2c52d0e5e51191ad569e1ff355cafe0a973ce33d02602e355c48707076f1c"
+    },
+    {
+      "file": "official/examples__models__qwen3_8_27b_pear__train__README.md.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/examples/models/qwen3_8_27b_pear/train/README.md",
+      "kind": "official_source_snapshot",
+      "bytes": 3583,
+      "sha256": "3bf8d40636e59c77b60b5ec3c9b1fcbe4a2115cdd5d14dded554638c85784fd3"
+    },
+    {
+      "file": "official/examples__models__qwen3_8_27b_pear__train__run_stage1.sh.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/examples/models/qwen3_8_27b_pear/train/run_stage1.sh",
+      "kind": "official_source_snapshot",
+      "bytes": 7680,
+      "sha256": "610c88abdf67674ea99bed684372811d6fe3fb53ab853c1a7fa7ed8edcf66025"
+    },
+    {
+      "file": "official/examples__models__qwen3_8_27b_pear__train__run_stage2.sh.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/examples/models/qwen3_8_27b_pear/train/run_stage2.sh",
+      "kind": "official_source_snapshot",
+      "bytes": 7678,
+      "sha256": "d16f6097b3a21919c233e085184d3a56873070b2fc32eabb2aa6792481c348ab"
+    },
+    {
+      "file": "official/examples__models__qwen3_8_27b_pear__train__run_stage3.sh.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/examples/models/qwen3_8_27b_pear/train/run_stage3.sh",
+      "kind": "official_source_snapshot",
+      "bytes": 9410,
+      "sha256": "36b3f0204702c2bfed525fc1dbeabb1f07ed3a260316efcc87598b8ddb213c96"
+    },
+    {
+      "file": "official/pear__agent_loop__agent_loop.py.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/pear/agent_loop/agent_loop.py",
+      "kind": "official_source_snapshot",
+      "bytes": 12250,
+      "sha256": "dfb873b60aa60fff2a13dde77eaf70d2320c760e2ca2a069b4c3d5b4006b0240"
+    },
+    {
+      "file": "official/pear__agent_loop__protocol.py.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/pear/agent_loop/protocol.py",
+      "kind": "official_source_snapshot",
+      "bytes": 2238,
+      "sha256": "511e71155d44d925945189a00c871a6c9c4d3a1c193bbae11e0f8ce0f13ba99a"
+    },
+    {
+      "file": "official/pear__configs__base.yaml.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/pear/configs/base.yaml",
+      "kind": "official_source_snapshot",
+      "bytes": 7313,
+      "sha256": "066cff5425101dcd5602cf4e3eee8e2e3b930904f69cde02989443ffef0dcb28"
+    },
+    {
+      "file": "official/pear__configs__embodied.yaml.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/pear/configs/embodied.yaml",
+      "kind": "official_source_snapshot",
+      "bytes": 913,
+      "sha256": "8dd25664264810d044e6001016f784696d067e72c771343cafa8a71902d50f72"
+    },
+    {
+      "file": "official/pear__configs__training.yaml.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/pear/configs/training.yaml",
+      "kind": "official_source_snapshot",
+      "bytes": 2967,
+      "sha256": "7b17be15ce9f9199f19d4dcc94e8a7ac11a180ca5c8653901f3035e9adb4d57b"
+    },
+    {
+      "file": "official/pear__envs__libero__configs__libero_all.json.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/pear/envs/libero/configs/libero_all.json",
+      "kind": "official_source_snapshot",
+      "bytes": 247,
+      "sha256": "ed2cc87605655eeafcf456e0a193a4a9569f226fe050bd7cf75efb9b52d2d352"
+    },
+    {
+      "file": "official/pear__envs__libero__configs__libero_gso_all.json.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/pear/envs/libero/configs/libero_gso_all.json",
+      "kind": "official_source_snapshot",
+      "bytes": 228,
+      "sha256": "ac3ca211d64ba9ffefca0cdc097e631a1496e600da131bfbe6959915efebd64b"
+    },
+    {
+      "file": "official/pear__envs__libero__controller.py.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/pear/envs/libero/controller.py",
+      "kind": "official_source_snapshot",
+      "bytes": 17016,
+      "sha256": "afe823584c456c903a81ec934dfbc7f778ce4069804ee26ea2648cd7cf24011a"
+    },
+    {
+      "file": "official/pear__envs__libero__env.py.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/pear/envs/libero/env.py",
+      "kind": "official_source_snapshot",
+      "bytes": 14099,
+      "sha256": "42fb2877237521c98e70eafa1f284c6de17e3ec4ea3316c5c486bba7ac6c4310"
+    },
+    {
+      "file": "official/pear__envs__robodojo__configs__pickup_align_all.json.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/pear/envs/robodojo/configs/pickup_align_all.json",
+      "kind": "official_source_snapshot",
+      "bytes": 591,
+      "sha256": "efe64048b87977313e4792a30e74c4e1244fb80e00c4d08b3062f3a34db87ce4"
+    },
+    {
+      "file": "official/pear__envs__robolab__configs__benchmark.json.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/pear/envs/robolab/configs/benchmark.json",
+      "kind": "official_source_snapshot",
+      "bytes": 3077,
+      "sha256": "7095d3caac497e52ae038e8249157fc3b30ed4eb57ce9ac2d05deb5117dc4a0e"
+    },
+    {
+      "file": "official/pear__envs__robolab__env.py.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/pear/envs/robolab/env.py",
+      "kind": "official_source_snapshot",
+      "bytes": 8454,
+      "sha256": "940093dbbc647586e3a5a7aca11fbc9570b9cc50ce2c70b0edba97e54fc40138"
+    },
+    {
+      "file": "official/pear__eval__embodied.py.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/pear/eval/embodied.py",
+      "kind": "official_source_snapshot",
+      "bytes": 9594,
+      "sha256": "d7a08e1daa8590f52ed19b01f0a7a6c553671b357c81375530ef17121581f982"
+    },
+    {
+      "file": "official/pear__models__qwen3_5__config.yaml.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/pear/models/qwen3_5/config.yaml",
+      "kind": "official_source_snapshot",
+      "bytes": 2785,
+      "sha256": "c23d499b6134d26fccebbae857bad4bb257f4c24978318e331e0a3fd56770ec4"
+    },
+    {
+      "file": "official/pear__models__qwen3_5__tool_parser.py.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/pear/models/qwen3_5/tool_parser.py",
+      "kind": "official_source_snapshot",
+      "bytes": 347,
+      "sha256": "462da1eba1887b38449f97929da45492ff6084763a8dad2c896402f89de5bb99"
+    },
+    {
+      "file": "official/scripts__download_model.sh.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/scripts/download_model.sh",
+      "kind": "official_source_snapshot",
+      "bytes": 2278,
+      "sha256": "e0d4bf1f751fe254c8489948a50870de35fc0cb9d7bff65e555a5978a41953a9"
+    },
+    {
+      "file": "official/scripts__export_checkpoint.sh.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/scripts/export_checkpoint.sh",
+      "kind": "official_source_snapshot",
+      "bytes": 1758,
+      "sha256": "75b74932943c9bc36eb587a436604d28f7e77739498f30e635b45941250943f3"
+    },
+    {
+      "file": "official/scripts__install__sim__libero_run__install.sh.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/scripts/install/sim/libero_run/install.sh",
+      "kind": "official_source_snapshot",
+      "bytes": 2560,
+      "sha256": "bf1cf4a67059cdb796c31df11fbd00fad4c6ad84372859a4b20ba09262f6df8e"
+    },
+    {
+      "file": "official/scripts__install__sim__robodojo__install.sh.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/scripts/install/sim/robodojo/install.sh",
+      "kind": "official_source_snapshot",
+      "bytes": 3772,
+      "sha256": "bca6387307dec9d46a5e15d96698275ce27d6a340d37b1d4b88c7d5f7a44b387"
+    },
+    {
+      "file": "official/scripts__install__verl__constraints.in.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/scripts/install/verl/constraints.in",
+      "kind": "official_source_snapshot",
+      "bytes": 6416,
+      "sha256": "0255a321976d0b9946bd23cf8fed24d2676210b48555bb459a0662f220bc54d6"
+    },
+    {
+      "file": "official/scripts__install__versions.env.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/scripts/install/versions.env",
+      "kind": "official_source_snapshot",
+      "bytes": 4600,
+      "sha256": "d9ccb6264165368555c784ca58eb6c74ccc4c6f7857fb1e7f3bb72b03978d990"
+    },
+    {
+      "file": "initial_release/examples__models__qwen3_8_27b_pear__train__run_stage1.sh.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/f32aa1f7c2ec9c3f45630cc9f8541b3201e8e087/examples/models/qwen3_8_27b_pear/train/run_stage1.sh",
+      "kind": "official_source_snapshot",
+      "bytes": 7407,
+      "sha256": "c37d37124d4cd2b4328d5475c5a9eb987c6afcbfb9dd2b6ac72269b46eeebe31"
+    },
+    {
+      "file": "initial_release/examples__models__qwen3_8_27b_pear__train__run_stage3.sh.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/f32aa1f7c2ec9c3f45630cc9f8541b3201e8e087/examples/models/qwen3_8_27b_pear/train/run_stage3.sh",
+      "kind": "official_source_snapshot",
+      "bytes": 9137,
+      "sha256": "04bc1c241caf0e723a56a4e62a63ac110bc30ae58a6141c71a5cadd59fa497cc"
+    },
+    {
+      "file": "initial_release/pear__configs__embodied.yaml.txt",
+      "url": "https://raw.githubusercontent.com/mit-han-lab/pear/f32aa1f7c2ec9c3f45630cc9f8541b3201e8e087/pear/configs/embodied.yaml",
+      "kind": "official_source_snapshot",
+      "bytes": 913,
+      "sha256": "8dd25664264810d044e6001016f784696d067e72c771343cafa8a71902d50f72"
+    },
+    {
+      "file": "issue_4_comments.json",
+      "url": "https://api.github.com/repos/mit-han-lab/pear/issues/4/comments",
+      "kind": "author_discussion",
+      "bytes": 4338,
+      "sha256": "f60d610c7598893a319b02c93a12dafb3b189982b8a67166704a0940efce6634"
+    },
+    {
+      "file": "issue_5_comments.json",
+      "url": "https://api.github.com/repos/mit-han-lab/pear/issues/5/comments",
+      "kind": "author_discussion",
+      "bytes": 4290,
+      "sha256": "9e231637c160760002fcf87d077ca69c12dd4897f43badc7235602b8d5bcbabf"
+    },
+    {
+      "file": "issue_11_comments.json",
+      "url": "https://api.github.com/repos/mit-han-lab/pear/issues/11/comments",
+      "kind": "author_discussion",
+      "bytes": 7361,
+      "sha256": "fe228901f99f58e10225d5922992f911166c6534d326966f452d1e416856dff5"
+    },
+    {
+      "file": "hf_base_api.json",
+      "url": "https://huggingface.co/api/models/Qwen/Qwen3.8-27B/revision/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0?blobs=true",
+      "kind": "model_metadata_not_weights",
+      "bytes": 28620,
+      "sha256": "be360f116a6517fac2166b684aad9958d38c6f62804ddbbc4d682b2aee09c272"
+    },
+    {
+      "file": "hf_base_config.json.txt",
+      "url": "https://huggingface.co/Qwen/Qwen3.8-27B/resolve/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0/config.json",
+      "kind": "model_metadata_not_weights",
+      "bytes": 4312,
+      "sha256": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab"
+    },
+    {
+      "file": "hf_base_generation_config.json.txt",
+      "url": "https://huggingface.co/Qwen/Qwen3.8-27B/resolve/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0/generation_config.json",
+      "kind": "model_metadata_not_weights",
+      "bytes": 202,
+      "sha256": "e70c136c1b78ddc1fb0905bac8e733a4dc448d4f852a5dd75143fffc70be550e"
+    },
+    {
+      "file": "hf_base_model.safetensors.index.json.txt",
+      "url": "https://huggingface.co/Qwen/Qwen3.8-27B/resolve/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0/model.safetensors.index.json",
+      "kind": "model_metadata_not_weights",
+      "bytes": 112216,
+      "sha256": "77042094076611b69791a610065f28b7013b8c621795fa86ddccc8bac7d1b9df"
+    },
+    {
+      "file": "hf_base_chat_template.jinja.txt",
+      "url": "https://huggingface.co/Qwen/Qwen3.8-27B/resolve/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0/chat_template.jinja",
+      "kind": "model_metadata_not_weights",
+      "bytes": 8952,
+      "sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041"
+    },
+    {
+      "file": "hf_libero_api.json",
+      "url": "https://huggingface.co/api/models/mit-han-lab/Qwen3.8-27B-PEAR-LIBERO_only?blobs=true",
+      "kind": "model_metadata_not_weights",
+      "bytes": 11469,
+      "sha256": "6d46a4921e70838964898391b623b1f30568571ccdc545067ba7398ff8385af2"
+    },
+    {
+      "file": "hf_libero_config.json.txt",
+      "url": "https://huggingface.co/mit-han-lab/Qwen3.8-27B-PEAR-LIBERO_only/resolve/63e96d966ad0af83f4eb63b79b94cadb06289bea/config.json",
+      "kind": "model_metadata_not_weights",
+      "bytes": 3764,
+      "sha256": "1800260965c8239502dd9cc52258f92c362d204a39897d8ecf6a1c109c273f8f"
+    },
+    {
+      "file": "hf_libero_generation_config.json.txt",
+      "url": "https://huggingface.co/mit-han-lab/Qwen3.8-27B-PEAR-LIBERO_only/resolve/63e96d966ad0af83f4eb63b79b94cadb06289bea/generation_config.json",
+      "kind": "model_metadata_not_weights",
+      "bytes": 214,
+      "sha256": "9637f94792e17e82fd83297585089af02f5954039e9fcaf22ab96ad6f5a2b784"
+    },
+    {
+      "file": "hf_libero_model.safetensors.index.json.txt",
+      "url": "https://huggingface.co/mit-han-lab/Qwen3.8-27B-PEAR-LIBERO_only/resolve/63e96d966ad0af83f4eb63b79b94cadb06289bea/model.safetensors.index.json",
+      "kind": "model_metadata_not_weights",
+      "bytes": 111110,
+      "sha256": "5b5de063e7f0fd1a0faff9eb6e600a0a801ff6eef6e499ffdbd40e3612071a3e"
+    },
+    {
+      "file": "hf_libero_chat_template.jinja.txt",
+      "url": "https://huggingface.co/mit-han-lab/Qwen3.8-27B-PEAR-LIBERO_only/resolve/63e96d966ad0af83f4eb63b79b94cadb06289bea/chat_template.jinja",
+      "kind": "model_metadata_not_weights",
+      "bytes": 8952,
+      "sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041"
+    },
+    {
+      "file": "hf_final_api.json",
+      "url": "https://huggingface.co/api/models/mit-han-lab/Qwen3.8-27B-PEAR?blobs=true",
+      "kind": "model_metadata_not_weights",
+      "bytes": 11447,
+      "sha256": "44ff4fad20bb32a14752043bca680b1a4f3a3636c14f72f5138f9205342c4b96"
+    },
+    {
+      "file": "hf_final_config.json.txt",
+      "url": "https://huggingface.co/mit-han-lab/Qwen3.8-27B-PEAR/resolve/65176e435e5fa80a059ebfafaf8215e6ad00a83e/config.json",
+      "kind": "model_metadata_not_weights",
+      "bytes": 3764,
+      "sha256": "1800260965c8239502dd9cc52258f92c362d204a39897d8ecf6a1c109c273f8f"
+    },
+    {
+      "file": "hf_final_generation_config.json.txt",
+      "url": "https://huggingface.co/mit-han-lab/Qwen3.8-27B-PEAR/resolve/65176e435e5fa80a059ebfafaf8215e6ad00a83e/generation_config.json",
+      "kind": "model_metadata_not_weights",
+      "bytes": 214,
+      "sha256": "9637f94792e17e82fd83297585089af02f5954039e9fcaf22ab96ad6f5a2b784"
+    },
+    {
+      "file": "hf_final_model.safetensors.index.json.txt",
+      "url": "https://huggingface.co/mit-han-lab/Qwen3.8-27B-PEAR/resolve/65176e435e5fa80a059ebfafaf8215e6ad00a83e/model.safetensors.index.json",
+      "kind": "model_metadata_not_weights",
+      "bytes": 111110,
+      "sha256": "62682c0c1e09bf9ea6ed287dd076b2641b1105b27f1224e4cb08b6b89870a10b"
+    },
+    {
+      "file": "hf_final_chat_template.jinja.txt",
+      "url": "https://huggingface.co/mit-han-lab/Qwen3.8-27B-PEAR/resolve/65176e435e5fa80a059ebfafaf8215e6ad00a83e/chat_template.jinja",
+      "kind": "model_metadata_not_weights",
+      "bytes": 8952,
+      "sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041"
+    }
+  ],
+  "executed": {
+    "model_download": false,
+    "model_forward": false,
+    "optimization": false,
+    "simulation": false
+  },
+  "scope": "Selected source review; not a full GPU-kernel or runtime audit."
+}
